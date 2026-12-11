@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="pf-ver" content="c4">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포트폴리오 · 김진경</title>
+<meta name="claude:search" content="알람 앱 Wake의 UI/UX 케이스 스터디. 세로로 이어지는 노트폴리오형 포트폴리오로, 문제 정의, 데스크 리서치, 경쟁 앱 비교, 가상 페르소나, 핵심 기능, 정보 구조, 사용자 흐름, 디자인 시스템, 화면별 설계 의도, 첫 시안과 현재 화면 비교, 모눈 그리드 위 앱 아이콘 가이드, 회고를 담는다. 검정과 형광 라임.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#161514;--sub:#76726c;--lime:#E9FF3F;--dk:#121110;--card:#1C1A18;--paper:#F3F2EE;--line:#dcdad4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff}
+body{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+p{margin:0}
+.wrap{max-width:1440px;margin:0 auto;container-type:inline-size}
+.sec{position:relative;padding:9cqw 7cqw;overflow:hidden}
+.dark{background:var(--dk);color:#eceae6}
+.paper{background:var(--paper)}
+.lime{background:var(--lime)}
+.eb{font-size:1.1cqw;font-weight:700;letter-spacing:.02em;color:#8a7400;margin-bottom:1.2cqw}
+.dark .eb{color:var(--lime)}
+.lime .eb{color:#5b6400}
+.h{font-size:2.9cqw;font-weight:800;letter-spacing:-.035em;line-height:1.32;margin:0}
+.c{text-align:center}
+.c .d{margin-left:auto;margin-right:auto}
+.d{font-size:1.2cqw;line-height:1.75;color:var(--sub);margin-top:1.4cqw;max-width:52cqw}
+.dark .d{color:#a7a39d}
+.sm{font-size:1cqw;color:var(--sub);line-height:1.6}
+.dark .sm{color:#98948d}
+.ttl{font-family:"Black Han Sans",sans-serif;font-weight:400}
+.mt{margin-top:5cqw}
+/* iPhone frame: screen images are full device captures */
+.iph{position:relative;background:#0b0b0b;border-radius:16%/7.4%;padding:var(--bz,.5cqw);box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.35),inset 0 0 0 2px #2d2d2d}
+.iph img{border-radius:13%/6%;width:100%}
+.lt .iph,.iph.lt{box-shadow:0 1.4cqw 3.2cqw rgba(40,35,20,.22),inset 0 0 0 2px #2d2d2d}
+/* hero */
+.hero{height:58cqw;padding:0}
+.hero .big{position:absolute;left:0;right:0;top:7cqw;text-align:center;font-family:"Black Han Sans";font-size:25cqw;line-height:1;color:var(--lime)}
+.hero .ph1{--bz:.56cqw;position:absolute;left:50%;top:5.5cqw;width:17.5cqw;transform:translateX(-72%) rotate(-5deg);z-index:2}
+.hero .ph2{--bz:.48cqw;position:absolute;left:50%;top:9cqw;width:15cqw;transform:translateX(12%) rotate(6deg);z-index:1}
+.hero .tag{position:absolute;left:7cqw;top:4cqw;font-size:1.05cqw;color:#a7a39d}
+.hero .sub{position:absolute;left:7cqw;bottom:10cqw;font-size:1.9cqw;font-weight:800;line-height:1.4;z-index:3}
+.hero .meta{position:absolute;left:7cqw;right:7cqw;bottom:3.6cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;border-top:1px solid #2e2b28;padding-top:1.4cqw;font-size:1cqw;z-index:3;background:var(--dk)}
+.hero .meta b{display:block;color:var(--lime);font-size:.95cqw;margin-bottom:.3cqw}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8cqw}
+.card{background:#fff;border-radius:1.4cqw;padding:2.4cqw;box-shadow:0 .3cqw 1.2cqw rgba(0,0,0,.04)}
+.dark .card{background:var(--card);box-shadow:none}
+.pc .ico{display:none!important}.pc .card h4{margin-top:1.2cqw}.pc .card{background:transparent;box-shadow:none;border-radius:0;border-top:.45cqw solid var(--ink);padding:2cqw 0 0}.pc .card::before{font-family:"Black Han Sans";font-size:3cqw;line-height:1;display:block}.pc .card:nth-child(1)::before{content:"01"}.pc .card:nth-child(2)::before{content:"02"}.pc .card:nth-child(3)::before{content:"03"}
+.card h4{font-size:1.45cqw;margin:1.2cqw 0 .6cqw;font-weight:800;letter-spacing:-.02em}
+.card .sm{font-size:1.05cqw}
+.ico{display:none;width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--dk);display:grid;place-items:center}
+.ico svg{width:1.9cqw;height:1.9cqw;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.q{font-size:1.25cqw;font-weight:700;line-height:1.55;letter-spacing:-.01em}
+.q::before{content:"“";display:block;font-family:"Black Han Sans";font-size:3cqw;line-height:1;color:var(--lime);height:2.2cqw}
+.src{display:block;margin-top:1.4cqw;font-size:.9cqw;color:#98948d;border-top:1px solid #33302c;padding-top:.8cqw}
+.hmw{margin:5cqw 0 0;background:var(--dk);color:#fff;border-radius:1.4cqw;padding:2.6cqw 3cqw;text-align:left;display:flex;gap:3cqw;align-items:center}
+.hmw span{flex:none;font-size:1.05cqw;font-weight:700;color:var(--lime)}
+.hmw p{font-size:1.9cqw;font-weight:800;letter-spacing:-.02em}
+.mx{width:100%;border-collapse:separate;border-spacing:0;font-size:1.1cqw;margin-top:4cqw}
+.mx th,.mx td{padding:1.4cqw 1.2cqw;border-bottom:1px solid #2e2b28;text-align:center}
+.mx th{font-size:.95cqw;color:#98948d;font-weight:600}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.mx tr.me td{background:var(--lime);color:#111;font-weight:800;border-color:var(--lime)}
+.mx tr.me td:first-child{border-radius:1cqw 0 0 1cqw}.mx tr.me td:last-child{border-radius:0 1cqw 1cqw 0}
+.dot{display:inline-block;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#eceae6;vertical-align:middle}
+.dot.h{background:linear-gradient(90deg,#eceae6 50%,transparent 50%);border:1.5px solid #eceae6}
+.dot.o{background:none;border:1.5px solid #5a5650}
+tr.me .dot{background:#111}
+.lg{display:flex;gap:2cqw;justify-content:flex-end;margin-top:1.2cqw;font-size:.9cqw;color:#98948d;align-items:center}
+.lg .dot{width:.9cqw;height:.9cqw;margin-right:.4cqw}
+.pa{display:flex;gap:1.4cqw;align-items:center;margin-bottom:1.6cqw}
+.av{width:5cqw;height:5cqw;border-radius:50%;display:grid;place-items:center;font-family:"Black Han Sans";font-size:2.2cqw;color:#111;flex:none}
+.pa b{display:block;font-size:1.6cqw}
+.row{display:grid;grid-template-columns:7cqw 1fr;gap:1cqw;padding:1cqw 0;border-top:1px solid #eae8e2;font-size:1.08cqw}
+.row span:first-child{font-weight:700;color:var(--sub)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:4cqw;margin-top:5cqw;align-items:start}
+.feat .iph{width:17cqw;margin:0 auto;--bz:.55cqw}
+.feat .n{font-family:"Black Han Sans";font-size:1.4cqw;margin-top:2.4cqw}
+.feat h4{font-size:1.6cqw;margin:.4cqw 0 .6cqw;letter-spacing:-.02em}
+.feat .sm{color:#3f4210;font-size:1.05cqw}
+.ia{margin-top:4.5cqw}
+.ia .root{width:13cqw;margin:0 auto;background:var(--lime);color:#111;text-align:center;border-radius:.9cqw;padding:1.1cqw 0;font-family:"Black Han Sans";font-size:1.6cqw}
+.ia .bus{height:2.4cqw;border-left:1.5px solid #4a4640;width:0;margin:0 auto}
+.ia .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6cqw;border-top:1.5px solid #4a4640;padding-top:2.4cqw}
+.ia .col h5{margin:0 0 1.2cqw;font-size:1.15cqw;text-align:center;background:var(--card);border:1px solid #3d3934;border-radius:.8cqw;padding:.9cqw}
+.ia .col li{list-style:none;font-size:1cqw;color:#c9c6c0;background:#191715;border:1px solid #2b2825;border-radius:.6cqw;padding:.7cqw .9cqw;margin-bottom:.55cqw}
+.ia .col li.m{border-color:var(--lime);color:var(--lime)}
+.ia ul{margin:0;padding:0}
+.lane{display:flex;align-items:center;gap:1.2cqw;margin-top:3.4cqw}
+.lane .who{width:10cqw;flex:none}
+.lane .who b{display:block;font-size:1.35cqw}
+.st{width:12cqw;flex:none;text-align:center;--bz:.4cqw}
+.st .sm{margin-top:1cqw}
+.ar{flex:1;height:1.5px;background:#5a5650;position:relative;min-width:1.4cqw}
+.ar::after{content:"";position:absolute;right:-.3cqw;top:-.45cqw;border:.5cqw solid transparent;border-left-color:#5a5650}
+.signal{margin:3cqw 0 0 11.2cqw;border:1.5px dashed var(--lime);border-radius:1cqw;padding:1.2cqw 1.6cqw;font-size:1.05cqw;color:#d7d4ce;display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap}
+.signal i{font-style:normal;background:var(--lime);color:#111;font-weight:800;border-radius:99px;padding:.2cqw .9cqw;font-size:.95cqw}
+.ds{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;margin-top:4.5cqw}
+.tt{width:100%;border-collapse:collapse;font-size:1.05cqw}
+.tt td,.tt th{padding:1cqw .6cqw;border-bottom:1px solid var(--line);text-align:left}
+.tt th{font-size:.9cqw;color:var(--sub);font-weight:600}
+.sw{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:9cqw 5cqw;gap:.8cqw}
+.sw div{border-radius:1cqw;padding:1cqw;font-size:.95cqw;display:flex;flex-direction:column;justify-content:flex-end}
+.btns{display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap;margin-top:1.4cqw}
+.stage{position:relative;margin:4.5cqw auto 0;width:86cqw}
+.stage .iph{width:21cqw;margin:0 auto;--bz:.67cqw}
+.co{position:absolute;display:flex;align-items:center;gap:.9cqw;font-size:1.02cqw;line-height:1.5;transform:translateY(-50%)}
+.co .ln{height:1.5px;background:var(--ink);flex:none;position:relative}
+.co .ln::after{content:"";position:absolute;width:.9cqw;height:.9cqw;border-radius:50%;background:var(--lime);top:-.42cqw;box-shadow:0 0 0 .2cqw var(--ink),0 0 0 .45cqw rgba(233,255,63,.35)}
+.co.l{right:calc(50% + 6cqw);text-align:right}
+.co.l .ln::after{right:-.45cqw}
+.co.r{left:calc(50% + 6cqw);flex-direction:row-reverse}
+.co.r .ln::after{left:-.45cqw}
+.co .tx{width:19cqw}
+.co .tx b{display:block;font-size:1.18cqw;margin-bottom:.2cqw}
+.co .ln{width:9.5cqw}
+.ba{display:grid;grid-template-columns:auto 3cqw auto 1fr;gap:2.4cqw;align-items:center;margin-top:4.5cqw}
+.ba .iph{width:18cqw;--bz:.58cqw}
+.cut{list-style:none;padding:0;margin:0;font-size:1.15cqw}
+.cut li{padding:1cqw 0;border-top:1px solid #2e2b28;display:flex;justify-content:space-between;gap:1cqw}
+.cut s{color:#8a867f}
+.cut em{font-style:normal;color:var(--lime);font-size:.95cqw}
+.row6{--bz:.42cqw;display:grid;grid-template-columns:repeat(6,1fr);gap:2cqw;text-align:left}.row4{--bz:.5cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2.6cqw 3cqw;text-align:left;max-width:76cqw;margin-left:auto;margin-right:auto}
+.num{font-family:"Black Han Sans";font-size:5.6cqw;line-height:1}
+/* icon grid */
+.board{position:relative;margin-top:4.5cqw;border-radius:1.6cqw;overflow:hidden;background-color:#0f0d0d;
+  background-image:linear-gradient(rgba(233,255,63,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(233,255,63,.1) 1px,transparent 1px),linear-gradient(rgba(233,255,63,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(233,255,63,.22) 1px,transparent 1px);
+  background-size:1.25cqw 1.25cqw,1.25cqw 1.25cqw,6.25cqw 6.25cqw,6.25cqw 6.25cqw;background-position:-1px -1px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:5cqw}
+.cons{position:relative;width:32cqw;margin:0 auto}
+.cons img{width:100%;border-radius:22.37%;box-shadow:0 0 0 1.5px rgba(233,255,63,.55),0 2cqw 5cqw rgba(0,0,0,.6)}
+.cons svg{position:absolute;inset:-8%;width:116%;height:116%;overflow:visible}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.85cqw;fill:#E9FF3F;color:#E9FF3F;letter-spacing:.02em}
+.spec{background:rgba(15,13,13,.92);border:1px solid #2a2824;border-radius:1.4cqw;padding:2.4cqw}.spec .sm{color:#bdb9b2;font-size:1.05cqw}
+.spec h4{font-size:1.5cqw;margin:0 0 .6cqw}
+.spec .blk{border-top:1px solid #34312c;padding:1.6cqw 0}
+.chips{display:flex;gap:1cqw}
+.chip{flex:1;border-radius:1cqw;height:6cqw;padding:.9cqw;display:flex;flex-direction:column;justify-content:flex-end;font-size:.9cqw}
+.sizes{display:flex;align-items:flex-end;gap:1.6cqw}
+.sizes div{text-align:center}
+.sizes img{border-radius:22.37%;margin:0 auto .6cqw;box-shadow:0 0 0 1px #3a3733}
+.homes{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;margin-top:1cqw}
+.homes div{border-radius:1cqw;padding:1.4cqw;display:flex;gap:1.2cqw;justify-content:center;align-items:center}
+.homes img{width:4.2cqw;border-radius:22.37%}
+.foot{padding:3cqw 7cqw;font-size:.95cqw;color:#98948d;display:flex;justify-content:space-between;background:var(--dk)}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== v4 additions ===== */
+.soft{background:linear-gradient(180deg,#fff 0%,#fff 55%,#f1f6d2 100%)}
+.ox{font-family:"Black Han Sans";font-size:1.7cqw;line-height:1}
+.ox.o{color:#eceae6}.ox.t{color:#a7a39d}.ox.x{color:#5a5650}
+tr.me .ox{color:#111}
+/* track (reference style) */
+.track{position:relative;display:grid;gap:2cqw;margin-top:5cqw;align-items:start}
+.track::before{content:"";position:absolute;left:-7cqw;right:-7cqw;top:3.55cqw;border-top:2px dashed #cfd2c4}
+.dark .track::before{border-color:#4a4640}
+.node{position:relative;text-align:center}
+.node .nl{font-size:1.45cqw;font-weight:800;color:#8a9a00;letter-spacing:-.02em;height:2.6cqw}
+.dark .node .nl{color:var(--lime)}
+.node .nd{width:1.5cqw;height:1.5cqw;border-radius:50%;background:#c6dc22;margin:0 auto 2.4cqw;box-shadow:0 0 0 .5cqw rgba(198,220,34,.25)}
+.dark .node .nd{background:var(--lime);box-shadow:0 0 0 .5cqw rgba(233,255,63,.2)}
+.node .iph{margin:0 auto}
+.node .cap2{font-size:1.02cqw;color:var(--sub);margin-top:1.4cqw;line-height:1.55}
+.dark .node .cap2{color:#a7a39d}
+.node .cap2 b{display:block;color:var(--ink);font-size:1.15cqw}
+.dark .node .cap2 b{color:#fff}
+/* pop-out emphasis */
+.pw{position:relative;margin:0 auto}
+.pop{position:absolute;z-index:3;border-radius:1.2cqw;overflow:hidden;box-shadow:0 1.6cqw 4cqw rgba(20,20,10,.3);background:#121110}
+.pop img{width:100%}
+.pop.glow{box-shadow:0 1.6cqw 4cqw rgba(20,20,10,.3)}
+.tip{position:absolute;z-index:4;background:#2b2a27;color:#fff;border-radius:1cqw;padding:1.1cqw 1.5cqw;font-size:1.05cqw;line-height:1.5;box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.25);white-space:nowrap}
+.tip b{display:block;font-size:1.3cqw;color:var(--lime)}
+.tip::after{content:"";position:absolute;top:50%;margin-top:-.7cqw;border:.7cqw solid transparent}
+.tip.r::after{right:-1.35cqw;border-left-color:#2b2a27}
+.tip[style*="#ff7a59"].l::after{border-right-color:#ff7a59}
+.tip.l::after{left:-1.35cqw;border-right-color:#2b2a27}
+.tip.lt{background:var(--lime);color:#111}.tip.lt b{color:#111}.tip.lt.r::after{border-left-color:var(--lime)}.tip.lt.l::after{border-right-color:var(--lime)}
+/* gray dashed callouts that stop at the phone edge */
+.cs{position:relative;margin:4.5cqw auto 0;width:86cqw}
+.cs .pw{width:var(--w)}
+.gc{position:absolute;display:flex;align-items:center;gap:1cqw;transform:translateY(-50%);font-size:1.02cqw;line-height:1.5;color:var(--sub)}
+.gc .tx{width:18cqw}.gc .tx b{display:block;font-size:1.2cqw;color:var(--ink);margin-bottom:.2cqw}
+.gc .dl{flex:none;width:var(--lw,7cqw);border-top:1.5px dashed #c4c2bb}
+.gc.l{right:calc(50% + var(--w)/2 + .8cqw);text-align:right}
+.gc.r{left:calc(50% + var(--w)/2 + .8cqw);flex-direction:row-reverse}
+.dark .gc{color:#a7a39d}.dark .gc .tx b{color:#fff}.dark .gc .dl{border-color:#5a5650}
+/* concept */
+.cc{display:grid;grid-template-columns:30cqw 4cqw 1fr;gap:2cqw;align-items:center;margin-top:5cqw}
+.base{background:#121110;color:#eceae6;border-radius:1.6cqw;padding:2.4cqw;text-align:center}
+.base .iph{width:14cqw;margin:1.6cqw auto 0}
+.plus4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+.pc4{background:#fff;border-radius:1.4cqw;padding:1.6cqw 1.4cqw;text-align:center;box-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.06)}
+.pc4 .iph{width:10.5cqw;margin:1.2cqw auto 0}
+.pc4 .who{display:inline-block;font-size:.9cqw;font-weight:700;background:var(--dk);color:var(--lime);border-radius:99px;padding:.25cqw .8cqw}
+.pc4 h4{font-size:1.4cqw;margin:.8cqw 0 .3cqw}
+.pc4 p{font-size:.98cqw;color:var(--sub);line-height:1.5}
+#s-concept .pc4{display:flex;flex-direction:column;align-items:center}#s-concept .pc4 p{min-height:3.2em}#s-concept .pc4 .iph{width:84%;margin-top:auto}
+.sec:not(.dark) .nl{color:#5f6b00}.sec:not(.dark) .nd{box-shadow:0 0 0 .35cqw rgba(95,107,0,.18)}
+.goal2{grid-template-columns:repeat(4,1fr);gap:1.8cqw}.goal2 div:first-child{grid-column:span 3}
+.goal{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-top:2.4cqw}
+.goal div{border-top:2px solid var(--ink);padding-top:1.2cqw;font-size:1.05cqw;color:#3b3a37}
+.goal b{display:block;font-size:1.3cqw;color:var(--ink);margin-bottom:.3cqw}
+
+/* ===== v5 additions ===== */
+.popc{left:50%!important;right:auto!important;transform:translateX(-50%)}
+.dsx{margin-top:4.5cqw;text-align:left}
+.dsx h5{font-size:1.2cqw;color:#5f6b00;margin:0 0 1.2cqw;font-weight:800}
+.dsrow{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4cqw;margin-bottom:2.4cqw;align-items:stretch}
+.panel{background:#fff;border-radius:1.6cqw;padding:2.2cqw;box-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.05)}
+.mainc{border-radius:1.2cqw;overflow:hidden}
+.mainc .top{background:#E9FF3F;height:9cqw;padding:1.4cqw;display:flex;flex-direction:column;justify-content:space-between;font-size:1cqw;font-weight:700}
+.mainc .subs{display:grid;grid-template-columns:1fr}
+.mainc .subs div{height:4.6cqw;padding:1cqw;font-size:.9cqw;display:flex;flex-direction:column;justify-content:flex-end}
+.grays{display:grid;grid-template-columns:repeat(6,1fr);margin-top:1.2cqw;border-radius:1cqw;overflow:hidden}
+.grays div{height:5.4cqw;padding:.8cqw;font-size:.82cqw;display:flex;flex-direction:column;justify-content:flex-end}
+.pal{display:grid;grid-template-columns:repeat(7,1fr);gap:1cqw}
+.pal div{text-align:center;font-size:.85cqw;color:var(--sub)}
+.pal i{display:block;width:100%;aspect-ratio:1;border-radius:50%;margin-bottom:.6cqw;font-style:normal;display:grid;place-items:center;font-family:"Black Han Sans";font-size:1.6cqw;color:#111}
+.grpcards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw;margin-top:1.6cqw}
+.grpcards div{border-radius:1cqw;padding:1cqw 1.2cqw;color:#111;font-family:"Black Han Sans";font-size:1.15cqw}
+.grpcards small{display:block;font-family:Pretendard;font-size:.8cqw;opacity:.7;margin-top:.2cqw}
+.typo{display:grid;grid-template-columns:auto 1fr;gap:3cqw;align-items:center}
+.aa{font-family:"Black Han Sans";font-size:9cqw;line-height:1}
+.hier{width:100%;border-collapse:collapse;font-size:1cqw}
+.hier td{padding:.85cqw .4cqw;border-bottom:1px solid #eee}
+.hier td:first-child{color:var(--sub);width:6cqw}
+.big2{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4cqw;margin-top:4cqw}
+.big2 .node .iph{width:100%}
+.rcv{display:grid;grid-template-columns:auto 1fr;gap:4cqw;align-items:center;margin:3cqw auto 0;max-width:62cqw;background:#121110;border-radius:1.8cqw;padding:2.4cqw 3cqw;text-align:left;color:#eceae6}
+.rcv .iph{width:10cqw;--bz:.36cqw}
+.kpt{display:grid;grid-template-columns:12cqw 1fr;gap:1.4cqw 2cqw;margin-top:3cqw;text-align:left}
+.kpt .k{font-family:"Black Han Sans";font-size:2.3cqw;color:#5f6b00;line-height:1;padding-top:1.4cqw}
+.kpt .b{background:#fff;border-radius:1.2cqw;padding:1.6cqw 2cqw;font-size:1.05cqw;line-height:1.7;color:#3b3a37}
+.kpt .b li{margin:.2cqw 0}
+.kpt ul{margin:0;padding-left:1.1em}
+.closing{background:#121110;overflow:hidden;position:relative;height:52cqw;padding:0}
+.closing .tilt{position:absolute;left:50%;top:50%;width:150cqw;transform:translate(-50%,-50%) rotate(-24deg) skewX(8deg);display:grid;grid-template-columns:repeat(7,1fr);gap:2.2cqw;opacity:.95}
+.closing .tilt .iph{--bz:.4cqw}
+.closing .end{position:absolute;left:0;right:0;bottom:0;padding:9cqw 7cqw 4cqw;background:linear-gradient(transparent,#121110 55%);text-align:center;color:#fff}
+
+/* ===== v6 additions ===== */
+.step{position:relative;margin:4.5cqw auto 0;width:86cqw}
+.step .pw{width:var(--w)}
+.pair{display:grid;grid-template-columns:auto auto;justify-content:center;gap:14cqw;margin-top:5cqw;align-items:start;text-align:left}
+.pair .pw{width:22cqw}
+.pair .lb{text-align:center;font-size:1.3cqw;font-weight:800;color:#5f6b00;margin-bottom:1.6cqw}
+.dark .pair .lb{color:var(--lime)}
+.stepno{display:inline-block;font-family:"Black Han Sans";font-size:1.1cqw;background:var(--dk);color:var(--lime);border-radius:99px;padding:.3cqw 1.1cqw;margin-bottom:1cqw}
+.dark .stepno{background:var(--lime);color:#111}
+.lgx{display:grid;grid-template-columns:auto 1fr;gap:2.4cqw;align-items:center}
+.lgx .cons{width:15cqw;margin:0}
+.lgx .board{margin:0;padding:2.2cqw;grid-template-columns:auto;border-radius:1.2cqw}
+.c4{display:grid;grid-template-columns:repeat(4,1fr);gap:3cqw;margin-top:3cqw}
+.c4 .iph{width:100%}
+.c4 .who{display:inline-block;font-size:.95cqw;font-weight:700;background:var(--dk);color:var(--lime);border-radius:99px;padding:.3cqw .9cqw;margin-bottom:.8cqw}
+.c4 h4{font-size:1.5cqw;margin:0 0 .3cqw}
+.c4 p{font-size:1.02cqw;color:var(--sub);line-height:1.5;min-height:3.1em;margin-bottom:1.4cqw}
+.basebar{display:flex;align-items:center;justify-content:center;gap:2cqw;margin-top:4cqw}
+.basebar .b1{background:var(--dk);color:#fff;border-radius:99px;padding:1.2cqw 2.4cqw;font-size:1.3cqw;font-weight:800}
+.basebar .b1 small{display:block;font-size:.9cqw;color:var(--lime);font-weight:700}
+.basebar .pl{font-family:"Black Han Sans";font-size:3cqw;color:#5f6b00}
+.basebar .b2{background:var(--lime);color:#111;border-radius:99px;padding:1.2cqw 2.4cqw;font-size:1.3cqw;font-weight:800}
+.basebar .b2 small{display:block;font-size:.9cqw;color:#5b6400;font-weight:700}
+.pair .gc .tx{width:12cqw}.pair .gc .dl{width:3.6cqw}
+.ic4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw;margin-top:3.4cqw;text-align:left}.icard{background:#fff;border-radius:1.6cqw;padding:2.4cqw 2.2cqw;box-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.05)}.icard .ii{width:4.6cqw;height:4.6cqw;border-radius:50%;background:var(--dk);display:grid;place-items:center;margin-bottom:1.6cqw}.icard .ii svg{width:2.4cqw;height:2.4cqw;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icard .who{display:inline-block;font-size:.9cqw;font-weight:700;background:var(--lime);color:#111;border-radius:99px;padding:.25cqw .9cqw}.icard h4{font-size:1.6cqw;margin:.9cqw 0 .5cqw;letter-spacing:-.02em}.icard p{font-size:1.05cqw;color:var(--sub);line-height:1.6}
+.gc.top{align-items:flex-start;transform:translateY(-.9cqw)}.gc.top .dl{margin-top:.9cqw}.gc .tx img.sub{display:block;width:100%;margin-top:1cqw;border-radius:1cqw;box-shadow:0 .8cqw 2cqw rgba(0,0,0,.18)}
+.dsrow>.panel{display:flex;flex-direction:column}.grpcards{flex:1;align-items:stretch}.grpcards div{display:flex;flex-direction:column;justify-content:space-between;padding:1.4cqw 1.4cqw 1.2cqw}
+.dsrow>.panel .typo{flex:1}.dsrow>.panel:has(.sizes),.dsrow>.panel:has(img[style*="width:4cqw"]){justify-content:center}
+.gc .tx img.sub{box-sizing:border-box;padding:.8cqw;background:#121110;border-radius:1.2cqw}
+.goal div{line-height:1.6;text-wrap:balance;word-break:keep-all}
+.usecase{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;margin:2.6cqw auto 0}
+.usecase div{background:#fff;border-radius:1.2cqw;padding:1.2cqw 1.4cqw;font-size:1.05cqw;font-weight:700;text-align:left}
+.usecase small{display:block;font-size:.8cqw;color:#5f6b00;font-weight:800;margin-bottom:.3cqw}
+.goal.goal2{display:grid!important;grid-template-columns:repeat(4,1fr)!important}.goal.goal2>div{border-top:2px solid #111;padding-top:1cqw}
+
+
+.fh{position:relative;height:58cqw;overflow:hidden;background:#121110;color:#F4F1EA}
+.fh .glow{position:absolute;left:49cqw;top:-2cqw;width:46cqw;height:54cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(233,255,63,.22),rgba(233,255,63,.075) 50%,rgba(233,255,63,0));filter:blur(1cqw);pointer-events:none}
+.fh .grain{position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.035),transparent 55%);pointer-events:none}
+.fh .tag{position:absolute;left:7cqw;top:8cqw;font-size:1.05cqw;font-weight:600;color:#9A958C;letter-spacing:.02em;display:flex;align-items:center;gap:.8cqw}
+.fh .tag::before{content:"";width:.55cqw;height:.55cqw;border-radius:50%;background:#E9FF3F;box-shadow:0 0 .8cqw rgba(233,255,63,.7)}
+.fh .wm{position:absolute;left:7cqw;top:10cqw;font-family:"Black Han Sans";font-size:14.8cqw;line-height:1;color:#E9FF3F;letter-spacing:-.01em;text-shadow:0 0 5cqw rgba(233,255,63,.18)}
+.fh .copy{position:absolute;left:7cqw;top:28.2cqw;width:42cqw}
+.fh .copy h1{margin:0;font-size:2.75cqw;font-weight:800;letter-spacing:-.04em;line-height:1.3;color:#F4F1EA}
+.fh .copy p{margin-top:1.5cqw;font-size:1.3cqw;font-weight:500;color:#9A958C;letter-spacing:-.01em;line-height:1.5}
+.fh .meta{position:absolute;left:7cqw;right:7cqw;bottom:3.6cqw;display:grid;grid-template-columns:.8fr 1.25fr 1.2fr 1.3fr;gap:2.4cqw;border-top:1px solid #2e2b28;padding-top:1.4cqw;font-size:1cqw;line-height:1.5;color:#d9d5cd;z-index:5}
+.fh .meta b{display:block;color:#E9FF3F;font-size:.9cqw;font-weight:700;margin-bottom:.35cqw;letter-spacing:.04em}
+.fh .ph{position:absolute;transform-origin:50% 50%}
+.fh .ph .iph{box-shadow:2.4cqw 3.2cqw 4cqw rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04),inset 0 0 0 2px #2d2d2d}
+.fh .p1{left:53.9cqw;top:15.2cqw;width:12.6cqw;transform:rotate(14deg);z-index:1}
+.fh .p2{left:64.2cqw;top:9.2cqw;width:15cqw;transform:rotate(14deg);z-index:3}
+.fh .p3{left:77.1cqw;top:8.4cqw;width:12.6cqw;transform:rotate(14deg);z-index:2}
+.fh .p1 .iph::after,.fh .p3 .iph::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(18,17,16,.38)}
+
+.grays{margin-top:0!important}
+.pal{gap:1.8cqw!important;grid-template-columns:repeat(6,1fr)!important}
+.gcol{display:grid;grid-template-columns:1fr 2fr;gap:.8cqw;margin-top:1.6cqw}
+.gcol .lime{background:#E9FF3F;border-radius:1cqw;padding:1cqw 1.2cqw;display:flex;flex-direction:column;justify-content:space-between;font-family:"Black Han Sans";font-size:1.15cqw;color:#111;min-height:9cqw}
+.gcol .lime small{font-family:Pretendard;font-size:.8cqw;font-weight:600;opacity:.75}
+.gcol .six{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.8cqw}
+.gcol .six div{border-radius:.9cqw;padding:.7cqw .9cqw;display:flex;flex-direction:column;justify-content:flex-end;font-size:.8cqw;font-weight:700;color:#111;min-height:4.1cqw}
+.closing:after{content:"";position:absolute;inset:0;background:rgba(18,17,16,.35);z-index:1;pointer-events:none}
+.closing .end{z-index:2}
+
+.mainc{display:grid;grid-template-columns:2fr 1fr}
+.mainc .top{height:6.4cqw!important}
+.mainc .subs div{height:6.4cqw!important}
+.dsrow>.panel.ctr{justify-content:center}
+.comps{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;margin-top:1.4cqw}
+.comps figure{margin:0}.comps img{width:100%;display:block;border-radius:.9cqw}
+.comps figcaption{font-size:.8cqw;color:#9A958C;margin-top:.4cqw}
+.cgrid{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:end;gap:1cqw}
+.cgrid .ci{display:flex;flex-direction:column;align-items:flex-start;gap:.7cqw}
+.cgrid .ci p{font-size:.85cqw;font-weight:700;color:#eceae6;margin:0}.cgrid .ci small{display:block;font-weight:500;color:#9A958C;font-size:.75cqw;margin-top:.15cqw}
+.gcol .lime{min-height:0!important}.gcol .six div{min-height:3.2cqw!important}
+.panel.ctr{justify-content:flex-start!important}.panel.ctr>div{flex:1;align-content:center}
+.pa b{line-height:1.15!important}.pa .sm{display:block;line-height:1.3!important;margin-top:.25cqw}
+.cgrid{grid-template-columns:repeat(4,auto)!important;justify-content:space-between!important;align-items:start!important;gap:1cqw!important}
+.cgrid .ci{gap:0!important}
+.cgrid .ci>span{align-self:flex-start}
+.cgrid .ci .cst{height:4cqw;display:flex;align-items:center}
+.cgrid .ci p{margin-top:.6cqw!important}
+.comps{gap:1.2cqw!important;margin-top:1.8cqw!important}
+.comps figure .tile2{height:4.6cqw;background:#0B0B0A;border:1px solid #2E2B27;border-radius:1cqw;display:flex;align-items:center;justify-content:center;padding:.5cqw;overflow:hidden}
+.comps figure .tile2 img{max-height:100%;width:auto;max-width:100%;border-radius:.7cqw}
+.comps figcaption{font-size:.85cqw!important;font-weight:700;color:#eceae6!important;margin-top:.6cqw!important}
+.comps figcaption small{display:block;font-weight:500;color:#9A958C;font-size:.75cqw;margin-top:.15cqw}
+.dsrow>.panel:has(.cgrid) .cgrid{margin:auto 0}
+/* about + team */
+.ab2{background:#fff;padding:7cqw 7cqw 6cqw}
+.ab2 .top{display:block;max-width:70cqw}
+.ab2 .photo{width:100%;aspect-ratio:4/5;background:#F1F0EC;border-radius:1.2cqw;display:grid;place-items:center;color:#B0B0AA;font-size:1cqw}
+.ab2 .lab{font-size:1cqw;font-weight:700;color:#8A8A86;letter-spacing:.04em}
+.ab2 .intro{font-size:2.5cqw;font-weight:800;line-height:1.4;letter-spacing:-.03em;margin-top:1.2cqw}
+.ab2 .intro em{font-style:normal;background:linear-gradient(transparent 62%,#FFE8A3 62%)}
+.ab2 .para{font-size:1.1cqw;line-height:1.8;color:#6E6E6A;margin-top:1.6cqw}
+.ab2 .who{margin-top:2.6cqw;display:flex;gap:1.6cqw;align-items:baseline;font-size:1.05cqw}
+.ab2 .who b{font-size:1.5cqw}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4cqw;margin-top:5cqw}
+.cols3 h5{font-size:.95cqw;font-weight:800;letter-spacing:.04em;padding-bottom:1cqw;border-bottom:1.5px solid #1A1A1A;margin-bottom:.4cqw}
+.cols3 p{padding:.9cqw 0;border-bottom:1px solid #EEEEEA}
+.cols3 p b{display:block;font-size:1.05cqw}
+.cols3 p span{display:block;font-size:.95cqw;color:#7A7A76;margin-top:.25cqw}
+.cols3 i{font-style:normal}
+.ab2 .abt{font-size:4.6cqw;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ab2 .abt+.intro{margin-top:2.2cqw}
+.ab2 .fill{color:#A8A8A2}
+#t-main{background:#fff;padding:6cqw 7cqw;display:grid;grid-template-columns:1fr 1.15fr;gap:5cqw;align-items:center}
+#t-main .eb{font-size:1cqw;font-weight:700;color:#8A8A86}
+#t-main h2{font-size:2.6cqw;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin-top:.8cqw}
+#t-main ol{list-style:none;margin-top:3cqw;counter-reset:n}
+#t-main li{counter-increment:n;display:grid;grid-template-columns:2.4cqw 1fr;gap:1cqw;padding:1.3cqw 0;border-top:1px solid #EAEAE6}
+#t-main li:last-child{border-bottom:1px solid #EAEAE6}
+#t-main li:before{content:counter(n,decimal-leading-zero);font-size:1cqw;font-weight:800;color:#E8492E;padding-top:.2cqw}
+#t-main li b{display:block;font-size:1.3cqw;font-weight:700}
+#t-main li span{display:block;font-size:1.02cqw;color:#7A7A76;margin-top:.35cqw;line-height:1.5}
+#t-main .ex img{width:100%;display:block;border-radius:1cqw;border:1px solid #E4E4E0}
+#t-main .ex p{font-size:.95cqw;color:#8A8A86;margin-top:.8cqw}
+#t-main{padding:6cqw 7cqw}
+</style>
+<style id="pkcss">
+#pk{--ink:#161514;--sub:#76726c;--lime:#E9FF3F;--dk:#121110;--card:#1C1A18;--paper:#F3F2EE;--line:#dcdad4}
+#pk *{box-sizing:border-box;min-width:0}
+#pk,#pk{margin:0;background:#fff}
+#pk{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#pk img{display:block;max-width:100%}
+#pk p{margin:0}
+#pk .sec{position:relative;padding:9cqw 7cqw;overflow:hidden}
+#pk .dark{background:var(--dk);color:#eceae6}
+#pk .paper{background:var(--paper)}
+#pk .lime{background:var(--lime)}
+#pk .eb{font-size:1.1cqw;font-weight:700;letter-spacing:.02em;color:#8a7400;margin-bottom:1.2cqw}
+#pk .dark .eb{color:var(--lime)}
+#pk .lime .eb{color:#5b6400}
+#pk .h{font-size:2.9cqw;font-weight:800;letter-spacing:-.035em;line-height:1.32;margin:0}
+#pk .c{text-align:center}
+#pk .c .d{margin-left:auto;margin-right:auto}
+#pk .d{font-size:1.2cqw;line-height:1.75;color:var(--sub);margin-top:1.4cqw;max-width:52cqw}
+#pk .dark .d{color:#a7a39d}
+#pk .sm{font-size:1cqw;color:var(--sub);line-height:1.6}
+#pk .dark .sm{color:#98948d}
+#pk .ttl{font-family:"Gaegu",sans-serif;font-weight:400}
+#pk .mt{margin-top:5cqw}
+#pk .iph{position:relative;background:#0b0b0b;border-radius:16%/7.4%;padding:var(--bz,.5cqw);box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.35),inset 0 0 0 2px #2d2d2d}
+#pk .iph img{border-radius:13%/6%;width:100%}
+#pk .lt .iph,#pk .iph.lt{box-shadow:0 1.4cqw 3.2cqw rgba(40,35,20,.22),inset 0 0 0 2px #2d2d2d}
+#pk .hero{height:58cqw;padding:0}
+#pk .hero .big{position:absolute;left:0;right:0;top:7cqw;text-align:center;font-family:"Gaegu";font-weight:700;font-size:25cqw;line-height:1;color:var(--lime)}
+#pk .hero .ph1{--bz:.56cqw;position:absolute;left:50%;top:5.5cqw;width:17.5cqw;transform:translateX(-72%) rotate(-5deg);z-index:2}
+#pk .hero .ph2{--bz:.48cqw;position:absolute;left:50%;top:9cqw;width:15cqw;transform:translateX(12%) rotate(6deg);z-index:1}
+#pk .hero .tag{position:absolute;left:7cqw;top:4cqw;font-size:1.05cqw;color:#a7a39d}
+#pk .hero .sub{position:absolute;left:7cqw;bottom:10cqw;font-size:1.9cqw;font-weight:800;line-height:1.4;z-index:3}
+#pk .hero .meta{position:absolute;left:7cqw;right:7cqw;bottom:3.6cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;border-top:1px solid #2e2b28;padding-top:1.4cqw;font-size:1cqw;z-index:3;background:var(--dk)}
+#pk .hero .meta b{display:block;color:var(--lime);font-size:.95cqw;margin-bottom:.3cqw}
+#pk .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw}
+#pk .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8cqw}
+#pk .card{background:#fff;border-radius:1.4cqw;padding:2.4cqw;box-shadow:0 .3cqw 1.2cqw rgba(0,0,0,.04)}
+#pk .dark .card{background:var(--card);box-shadow:none}
+#pk .pc .ico{display:none!important}
+#pk .pc .card h4{margin-top:1.2cqw}
+#pk .pc .card{background:transparent;box-shadow:none;border-radius:0;border-top:.45cqw solid var(--ink);padding:2cqw 0 0}
+#pk .pc .card::before{font-family:"Gaegu";font-weight:700;font-size:3cqw;line-height:1;display:block}
+#pk .pc .card:nth-child(1)::before{content:"01"}
+#pk .pc .card:nth-child(2)::before{content:"02"}
+#pk .pc .card:nth-child(3)::before{content:"03"}
+#pk .card h4{font-size:1.45cqw;margin:1.2cqw 0 .6cqw;font-weight:800;letter-spacing:-.02em}
+#pk .card .sm{font-size:1.05cqw}
+#pk .ico{display:none;width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--dk);display:grid;place-items:center}
+#pk .ico svg{width:1.9cqw;height:1.9cqw;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pk .q{font-size:1.25cqw;font-weight:700;line-height:1.55;letter-spacing:-.01em}
+#pk .q::before{content:"“";display:block;font-family:"Gaegu";font-weight:700;font-size:3cqw;line-height:1;color:var(--lime);height:2.2cqw}
+#pk .src{display:block;margin-top:1.4cqw;font-size:.9cqw;color:#98948d;border-top:1px solid #33302c;padding-top:.8cqw}
+#pk .hmw{margin:5cqw 0 0;background:var(--dk);color:#fff;border-radius:1.4cqw;padding:2.6cqw 3cqw;text-align:left;display:flex;gap:3cqw;align-items:center}
+#pk .hmw span{flex:none;font-size:1.05cqw;font-weight:700;color:var(--lime)}
+#pk .hmw p{font-size:1.9cqw;font-weight:800;letter-spacing:-.02em}
+#pk .mx{width:100%;border-collapse:separate;border-spacing:0;font-size:1.1cqw;margin-top:4cqw}
+#pk .mx th,#pk .mx td{padding:1.4cqw 1.2cqw;border-bottom:1px solid #2e2b28;text-align:center}
+#pk .mx th{font-size:.95cqw;color:#98948d;font-weight:600}
+#pk .mx td:first-child,#pk .mx th:first-child{text-align:left}
+#pk .mx tr.me td{background:var(--lime);color:#111;font-weight:800;border-color:var(--lime)}
+#pk .mx tr.me td:first-child{border-radius:1cqw 0 0 1cqw}
+#pk .mx tr.me td:last-child{border-radius:0 1cqw 1cqw 0}
+#pk .dot{display:inline-block;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#eceae6;vertical-align:middle}
+#pk .dot.h{background:linear-gradient(90deg,#eceae6 50%,transparent 50%);border:1.5px solid #eceae6}
+#pk .dot.o{background:none;border:1.5px solid #5a5650}
+#pk tr.me .dot{background:#111}
+#pk .lg{display:flex;gap:2cqw;justify-content:flex-end;margin-top:1.2cqw;font-size:.9cqw;color:#98948d;align-items:center}
+#pk .lg .dot{width:.9cqw;height:.9cqw;margin-right:.4cqw}
+#pk .pa{display:flex;gap:1.4cqw;align-items:center;margin-bottom:1.6cqw}
+#pk .av{width:5cqw;height:5cqw;border-radius:50%;display:grid;place-items:center;font-family:"Gaegu";font-weight:700;font-size:2.2cqw;color:#111;flex:none}
+#pk .pa b{display:block;font-size:1.6cqw}
+#pk .row{display:grid;grid-template-columns:7cqw 1fr;gap:1cqw;padding:1cqw 0;border-top:1px solid #eae8e2;font-size:1.08cqw}
+#pk .row span:first-child{font-weight:700;color:var(--sub)}
+#pk .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:4cqw;margin-top:5cqw;align-items:start}
+#pk .feat .iph{width:17cqw;margin:0 auto;--bz:.55cqw}
+#pk .feat .n{font-family:"Gaegu";font-weight:700;font-size:1.4cqw;margin-top:2.4cqw}
+#pk .feat h4{font-size:1.6cqw;margin:.4cqw 0 .6cqw;letter-spacing:-.02em}
+#pk .feat .sm{color:#3f4210;font-size:1.05cqw}
+#pk .ia{margin-top:4.5cqw}
+#pk .ia .root{width:13cqw;margin:0 auto;background:var(--lime);color:#111;text-align:center;border-radius:.9cqw;padding:1.1cqw 0;font-family:"Gaegu";font-weight:700;font-size:1.6cqw}
+#pk .ia .bus{height:2.4cqw;border-left:1.5px solid #4a4640;width:0;margin:0 auto}
+#pk .ia .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6cqw;border-top:1.5px solid #4a4640;padding-top:2.4cqw}
+#pk .ia .col h5{margin:0 0 1.2cqw;font-size:1.15cqw;text-align:center;background:var(--card);border:1px solid #3d3934;border-radius:.8cqw;padding:.9cqw}
+#pk .ia .col li{list-style:none;font-size:1cqw;color:#c9c6c0;background:#191715;border:1px solid #2b2825;border-radius:.6cqw;padding:.7cqw .9cqw;margin-bottom:.55cqw}
+#pk .ia .col li.m{border-color:var(--lime);color:var(--lime)}
+#pk .ia ul{margin:0;padding:0}
+#pk .lane{display:flex;align-items:center;gap:1.2cqw;margin-top:3.4cqw}
+#pk .lane .who{width:10cqw;flex:none}
+#pk .lane .who b{display:block;font-size:1.35cqw}
+#pk .st{width:12cqw;flex:none;text-align:center;--bz:.4cqw}
+#pk .st .sm{margin-top:1cqw}
+#pk .ar{flex:1;height:1.5px;background:#5a5650;position:relative;min-width:1.4cqw}
+#pk .ar::after{content:"";position:absolute;right:-.3cqw;top:-.45cqw;border:.5cqw solid transparent;border-left-color:#5a5650}
+#pk .signal{margin:3cqw 0 0 11.2cqw;border:1.5px dashed var(--lime);border-radius:1cqw;padding:1.2cqw 1.6cqw;font-size:1.05cqw;color:#d7d4ce;display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap}
+#pk .signal i{font-style:normal;background:var(--lime);color:#111;font-weight:800;border-radius:99px;padding:.2cqw .9cqw;font-size:.95cqw}
+#pk .ds{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;margin-top:4.5cqw}
+#pk .tt{width:100%;border-collapse:collapse;font-size:1.05cqw}
+#pk .tt td,#pk .tt th{padding:1cqw .6cqw;border-bottom:1px solid var(--line);text-align:left}
+#pk .tt th{font-size:.9cqw;color:var(--sub);font-weight:600}
+#pk .sw{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:9cqw 5cqw;gap:.8cqw}
+#pk .sw div{border-radius:1cqw;padding:1cqw;font-size:.95cqw;display:flex;flex-direction:column;justify-content:flex-end}
+#pk .btns{display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap;margin-top:1.4cqw}
+#pk .stage{position:relative;margin:4.5cqw auto 0;width:86cqw}
+#pk .stage .iph{width:21cqw;margin:0 auto;--bz:.67cqw}
+#pk .co{position:absolute;display:flex;align-items:center;gap:.9cqw;font-size:1.02cqw;line-height:1.5;transform:translateY(-50%)}
+#pk .co .ln{height:1.5px;background:var(--ink);flex:none;position:relative}
+#pk .co .ln::after{content:"";position:absolute;width:.9cqw;height:.9cqw;border-radius:50%;background:var(--lime);top:-.42cqw;box-shadow:0 0 0 .2cqw var(--ink),0 0 0 .45cqw rgba(233,255,63,.35)}
+#pk .co.l{right:calc(50% + 6cqw);text-align:right}
+#pk .co.l .ln::after{right:-.45cqw}
+#pk .co.r{left:calc(50% + 6cqw);flex-direction:row-reverse}
+#pk .co.r .ln::after{left:-.45cqw}
+#pk .co .tx{width:19cqw}
+#pk .co .tx b{display:block;font-size:1.18cqw;margin-bottom:.2cqw}
+#pk .co .ln{width:9.5cqw}
+#pk .ba{display:grid;grid-template-columns:auto 3cqw auto 1fr;gap:2.4cqw;align-items:center;margin-top:4.5cqw}
+#pk .ba .iph{width:18cqw;--bz:.58cqw}
+#pk .cut{list-style:none;padding:0;margin:0;font-size:1.15cqw}
+#pk .cut li{padding:1cqw 0;border-top:1px solid #2e2b28;display:flex;justify-content:space-between;gap:1cqw}
+#pk .cut s{color:#8a867f}
+#pk .cut em{font-style:normal;color:var(--lime);font-size:.95cqw}
+#pk .row6{--bz:.42cqw;display:grid;grid-template-columns:repeat(6,1fr);gap:2cqw;text-align:left}
+#pk .row4{--bz:.5cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2.6cqw 3cqw;text-align:left;max-width:76cqw;margin-left:auto;margin-right:auto}
+#pk .num{font-family:"Gaegu";font-weight:700;font-size:5.6cqw;line-height:1}
+#pk .board{position:relative;margin-top:4.5cqw;border-radius:1.6cqw;overflow:hidden;background-color:#0f0d0d;
+  background-image:linear-gradient(rgba(233,255,63,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(233,255,63,.1) 1px,transparent 1px),linear-gradient(rgba(233,255,63,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(233,255,63,.22) 1px,transparent 1px);
+  background-size:1.25cqw 1.25cqw,1.25cqw 1.25cqw,6.25cqw 6.25cqw,6.25cqw 6.25cqw;background-position:-1px -1px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:5cqw}
+#pk .cons{position:relative;width:32cqw;margin:0 auto}
+#pk .cons img{width:100%;border-radius:22.37%;box-shadow:0 0 0 1.5px rgba(233,255,63,.55),0 2cqw 5cqw rgba(0,0,0,.6)}
+#pk .cons svg{position:absolute;inset:-8%;width:116%;height:116%;overflow:visible}
+#pk .mono{font-family:"IBM Plex Mono",monospace;font-size:.85cqw;fill:#E9FF3F;color:#E9FF3F;letter-spacing:.02em}
+#pk .spec{background:rgba(15,13,13,.92);border:1px solid #2a2824;border-radius:1.4cqw;padding:2.4cqw}
+#pk .spec .sm{color:#bdb9b2;font-size:1.05cqw}
+#pk .spec h4{font-size:1.5cqw;margin:0 0 .6cqw}
+#pk .spec .blk{border-top:1px solid #34312c;padding:1.6cqw 0}
+#pk .chips{display:flex;gap:1cqw}
+#pk .chip{flex:1;border-radius:1cqw;height:6cqw;padding:.9cqw;display:flex;flex-direction:column;justify-content:flex-end;font-size:.9cqw}
+#pk .sizes{display:flex;align-items:flex-end;gap:1.6cqw}
+#pk .sizes div{text-align:center}
+#pk .sizes img{border-radius:22.37%;margin:0 auto .6cqw;box-shadow:0 0 0 1px #3a3733}
+#pk .homes{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;margin-top:1cqw}
+#pk .homes div{border-radius:1cqw;padding:1.4cqw;display:flex;gap:1.2cqw;justify-content:center;align-items:center}
+#pk .homes img{width:4.2cqw;border-radius:22.37%}
+#pk .foot{padding:3cqw 7cqw;font-size:.95cqw;color:#98948d;display:flex;justify-content:space-between;background:var(--dk)}
+@media print{#pk *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#pk .soft{background:linear-gradient(180deg,#fff 0%,#fff 55%,#f1f6d2 100%)}
+#pk .ox{font-family:"Gaegu";font-weight:700;font-size:1.7cqw;line-height:1}
+#pk .ox.o{color:#eceae6}
+#pk .ox.t{color:#a7a39d}
+#pk .ox.x{color:#5a5650}
+#pk tr.me .ox{color:#111}
+#pk .track{position:relative;display:grid;gap:2cqw;margin-top:5cqw;align-items:start}
+#pk .track::before{content:"";position:absolute;left:-7cqw;right:-7cqw;top:3.55cqw;border-top:2px dashed #cfd2c4}
+#pk .dark .track::before{border-color:#4a4640}
+#pk .node{position:relative;text-align:center}
+#pk .chips2{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
+#pk .chips2 div{font-size:1cqw;color:#727272;line-height:1.5}
+#pk .chips2 b{display:block;color:#171717;font-size:1.15cqw}
+#pk .chips2 i{display:block;aspect-ratio:1;border-radius:1cqw;margin-bottom:.8cqw}
+#pk .dsx h5{color:#171717!important}
+#pk .lbl{font-size:1cqw;color:#727272;font-weight:700;margin-bottom:.6cqw}
+#pk .dsx .panel{margin-bottom:2.4cqw}
+#pk .node .nl{font-size:1.45cqw;font-weight:800;color:#8a9a00;letter-spacing:-.02em;height:2.6cqw}
+#pk .dark .node .nl{color:var(--lime)}
+#pk .node .nd{width:1.5cqw;height:1.5cqw;border-radius:50%;background:#c6dc22;margin:0 auto 2.4cqw;box-shadow:0 0 0 .5cqw rgba(198,220,34,.25)}
+#pk .dark .node .nd{background:var(--lime);box-shadow:0 0 0 .5cqw rgba(233,255,63,.2)}
+#pk .node .iph{margin:0 auto}
+#pk .node .cap2{font-size:1.02cqw;color:var(--sub);margin-top:1.4cqw;line-height:1.55}
+#pk .dark .node .cap2{color:#a7a39d}
+#pk .node .cap2 b{display:block;color:var(--ink);font-size:1.15cqw}
+#pk .dark .node .cap2 b{color:#fff}
+#pk .pw{position:relative;margin:0 auto}
+#pk .pop{position:absolute;z-index:3;border-radius:1.2cqw;overflow:hidden;box-shadow:0 1.6cqw 4cqw rgba(20,20,10,.3);background:#121110}
+#pk .pop img{width:100%}
+#pk .pop.glow{box-shadow:0 1.6cqw 4cqw rgba(20,20,10,.3)}
+#pk .tip{position:absolute;z-index:4;background:#2b2a27;color:#fff;border-radius:1cqw;padding:1.1cqw 1.5cqw;font-size:1.05cqw;line-height:1.5;box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.25);white-space:nowrap}
+#pk .tip b{display:block;font-size:1.3cqw;color:var(--lime)}
+#pk .tip::after{content:"";position:absolute;top:50%;margin-top:-.7cqw;border:.7cqw solid transparent}
+#pk .tip.r::after{right:-1.35cqw;border-left-color:#2b2a27}
+#pk .tip[style*="#ff7a59"].l::after{border-right-color:#ff7a59}
+#pk .tip.l::after{left:-1.35cqw;border-right-color:#2b2a27}
+#pk .tip.lt{background:var(--lime);color:#111}
+#pk .tip.lt b{color:#111}
+#pk .tip.lt.r::after{border-left-color:var(--lime)}
+#pk .tip.lt.l::after{border-right-color:var(--lime)}
+#pk .cs{position:relative;margin:4.5cqw auto 0;width:86cqw}
+#pk .cs .pw{width:var(--w)}
+#pk .gc{position:absolute;display:flex;align-items:center;gap:1cqw;transform:translateY(-50%);font-size:1.02cqw;line-height:1.5;color:var(--sub)}
+#pk .gc .tx{width:18cqw}
+#pk .gc .tx b{display:block;font-size:1.2cqw;color:var(--ink);margin-bottom:.2cqw}
+#pk .gc .dl{flex:none;width:var(--lw,7cqw);border-top:1.5px dashed #c4c2bb}
+#pk .gc.l{right:calc(50% + var(--w)/2 + .8cqw);text-align:right}
+#pk .gc.r{left:calc(50% + var(--w)/2 + .8cqw);flex-direction:row-reverse}
+#pk .dark .gc{color:#a7a39d}
+#pk .dark .gc .tx b{color:#fff}
+#pk .dark .gc .dl{border-color:#5a5650}
+#pk .cc{display:grid;grid-template-columns:30cqw 4cqw 1fr;gap:2cqw;align-items:center;margin-top:5cqw}
+#pk .base{background:#121110;color:#eceae6;border-radius:1.6cqw;padding:2.4cqw;text-align:center}
+#pk .base .iph{width:14cqw;margin:1.6cqw auto 0}
+#pk .plus4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+#pk .pc4{background:#fff;border-radius:1.4cqw;padding:1.6cqw 1.4cqw;text-align:center;box-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.06)}
+#pk .pc4 .iph{width:10.5cqw;margin:1.2cqw auto 0}
+#pk .pc4 .who{display:inline-block;font-size:.9cqw;font-weight:700;background:var(--dk);color:var(--lime);border-radius:99px;padding:.25cqw .8cqw}
+#pk .pc4 h4{font-size:1.4cqw;margin:.8cqw 0 .3cqw}
+#pk .pc4 p{font-size:.98cqw;color:var(--sub);line-height:1.5}
+#pk #p-concept .pc4{display:flex;flex-direction:column;align-items:center}
+#pk #p-concept .pc4 p{min-height:3.2em}
+#pk #p-concept .pc4 .iph{width:84%;margin-top:auto}
+#pk .sec:not(.dark) .nl{color:#5f6b00}
+#pk .sec:not(.dark) .nd{box-shadow:0 0 0 .35cqw rgba(95,107,0,.18)}
+#pk .goal2{grid-template-columns:repeat(4,1fr);gap:1.8cqw}
+#pk .goal2 div:first-child{grid-column:span 3}
+#pk .goal{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-top:2.4cqw}
+#pk .goal div{border-top:2px solid var(--ink);padding-top:1.2cqw;font-size:1.05cqw;color:#3b3a37}
+#pk .goal b{display:block;font-size:1.3cqw;color:var(--ink);margin-bottom:.3cqw}
+#pk .popc{left:50%!important;right:auto!important;transform:translateX(-50%)}
+#pk .dsx{margin-top:4.5cqw;text-align:left}
+#pk .dsx h5{font-size:1.2cqw;color:#5f6b00;margin:0 0 1.2cqw;font-weight:800}
+#pk .dsrow{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4cqw;margin-bottom:2.4cqw;align-items:stretch}
+#pk .panel{background:#fff;border-radius:1.6cqw;padding:2.2cqw;box-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.05)}
+#pk .mainc{border-radius:1.2cqw;overflow:hidden}
+#pk .mainc .top{background:#E9FF3F;height:9cqw;padding:1.4cqw;display:flex;flex-direction:column;justify-content:space-between;font-size:1cqw;font-weight:700}
+#pk .mainc .subs{display:grid;grid-template-columns:1fr}
+#pk .mainc .subs div{height:4.6cqw;padding:1cqw;font-size:.9cqw;display:flex;flex-direction:column;justify-content:flex-end}
+#pk .grays{display:grid;grid-template-columns:repeat(6,1fr);margin-top:1.2cqw;border-radius:1cqw;overflow:hidden}
+#pk .grays div{height:5.4cqw;padding:.8cqw;font-size:.82cqw;display:flex;flex-direction:column;justify-content:flex-end}
+#pk .pal{display:grid;grid-template-columns:repeat(7,1fr);gap:1cqw}
+#pk .pal div{text-align:center;font-size:.85cqw;color:var(--sub)}
+#pk .pal i{display:block;width:100%;aspect-ratio:1;border-radius:50%;margin-bottom:.6cqw;font-style:normal;display:grid;place-items:center;font-family:"Gaegu";font-weight:700;font-size:1.6cqw;color:#111}
+#pk .grpcards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw;margin-top:1.6cqw}
+#pk .grpcards div{border-radius:1cqw;padding:1cqw 1.2cqw;color:#111;font-family:"Gaegu";font-weight:700;font-size:1.15cqw}
+#pk .grpcards small{display:block;font-family:Pretendard;font-size:.8cqw;opacity:.7;margin-top:.2cqw}
+#pk .typo{display:grid;grid-template-columns:auto 1fr;gap:3cqw;align-items:center}
+#pk .aa{font-family:"Gaegu";font-weight:700;font-size:9cqw;line-height:1}
+#pk .hier{width:100%;border-collapse:collapse;font-size:1cqw}
+#pk .hier td{padding:.85cqw .4cqw;border-bottom:1px solid #eee}
+#pk .hier td:first-child{color:var(--sub);width:6cqw}
+#pk .big2{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4cqw;margin-top:4cqw}
+#pk .big2 .node .iph{width:100%}
+#pk .rcv{display:grid;grid-template-columns:auto 1fr;gap:4cqw;align-items:center;margin:3cqw auto 0;max-width:62cqw;background:#121110;border-radius:1.8cqw;padding:2.4cqw 3cqw;text-align:left;color:#eceae6}
+#pk .rcv .iph{width:10cqw;--bz:.36cqw}
+#pk .kpt{display:grid;grid-template-columns:12cqw 1fr;gap:1.4cqw 2cqw;margin-top:3cqw;text-align:left}
+#pk .kpt .k{font-family:"Gaegu";font-weight:700;font-size:2.3cqw;color:#5f6b00;line-height:1;padding-top:1.4cqw}
+#pk .kpt .b{background:#fff;border-radius:1.2cqw;padding:1.6cqw 2cqw;font-size:1.05cqw;line-height:1.7;color:#3b3a37}
+#pk .kpt .b li{margin:.2cqw 0}
+#pk .kpt ul{margin:0;padding-left:1.1em}
+#pk .closing{background:#121110;overflow:hidden;position:relative;height:52cqw;padding:0}
+#pk .closing .tilt{position:absolute;left:50%;top:50%;width:150cqw;transform:translate(-50%,-50%) rotate(-24deg) skewX(8deg);display:grid;grid-template-columns:repeat(7,1fr);gap:2.2cqw;opacity:.95}
+#pk .closing .tilt .iph{--bz:.4cqw}
+#pk .closing .end{position:absolute;left:0;right:0;bottom:0;padding:9cqw 7cqw 4cqw;background:linear-gradient(transparent,#121110 55%);text-align:center;color:#fff}
+#pk .step{position:relative;margin:4.5cqw auto 0;width:86cqw}
+#pk .step .pw{width:var(--w)}
+#pk .pair{display:grid;grid-template-columns:auto auto;justify-content:center;gap:14cqw;margin-top:5cqw;align-items:start;text-align:left}
+#pk .pair .pw{width:22cqw}
+#pk .pair .lb{text-align:center;font-size:1.3cqw;font-weight:800;color:#5f6b00;margin-bottom:1.6cqw}
+#pk .dark .pair .lb{color:var(--lime)}
+#pk .stepno{display:inline-block;font-family:"Gaegu";font-weight:700;font-size:1.1cqw;background:var(--dk);color:var(--lime);border-radius:99px;padding:.3cqw 1.1cqw;margin-bottom:1cqw}
+#pk .dark .stepno{background:var(--lime);color:#111}
+#pk .lgx{display:grid;grid-template-columns:auto 1fr;gap:2.4cqw;align-items:center}
+#pk .lgx .cons{width:15cqw;margin:0}
+#pk .lgx .board{margin:0;padding:2.2cqw;grid-template-columns:auto;border-radius:1.2cqw}
+#pk .c4{display:grid;grid-template-columns:repeat(4,1fr);gap:3cqw;margin-top:3cqw}
+#pk .c4 .iph{width:100%}
+#pk .c4 .who{display:inline-block;font-size:.95cqw;font-weight:700;background:var(--dk);color:var(--lime);border-radius:99px;padding:.3cqw .9cqw;margin-bottom:.8cqw}
+#pk .c4 h4{font-size:1.5cqw;margin:0 0 .3cqw}
+#pk .c4 p{font-size:1.02cqw;color:var(--sub);line-height:1.5;min-height:3.1em;margin-bottom:1.4cqw}
+#pk .basebar{display:flex;align-items:center;justify-content:center;gap:2cqw;margin-top:4cqw}
+#pk .basebar .b1{background:var(--dk);color:#fff;border-radius:99px;padding:1.2cqw 2.4cqw;font-size:1.3cqw;font-weight:800}
+#pk .basebar .b1 small{display:block;font-size:.9cqw;color:var(--lime);font-weight:700}
+#pk .basebar .pl{font-family:"Gaegu";font-weight:700;font-size:3cqw;color:#5f6b00}
+#pk .basebar .b2{background:var(--lime);color:#111;border-radius:99px;padding:1.2cqw 2.4cqw;font-size:1.3cqw;font-weight:800}
+#pk .basebar .b2 small{display:block;font-size:.9cqw;color:#5b6400;font-weight:700}
+#pk .pair .gc .tx{width:12cqw}
+#pk .pair .gc .dl{width:3.6cqw}
+#pk .ic4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw;margin-top:3.4cqw;text-align:left}
+#pk .icard{background:#fff;border-radius:1.6cqw;padding:2.4cqw 2.2cqw;box-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.05)}
+#pk .icard .ii{width:4.6cqw;height:4.6cqw;border-radius:50%;background:var(--dk);display:grid;place-items:center;margin-bottom:1.6cqw}
+#pk .icard .ii svg{width:2.4cqw;height:2.4cqw;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pk .icard .who{display:inline-block;font-size:.9cqw;font-weight:700;background:var(--lime);color:#111;border-radius:99px;padding:.25cqw .9cqw}
+#pk .icard h4{font-size:1.6cqw;margin:.9cqw 0 .5cqw;letter-spacing:-.02em}
+#pk .icard p{font-size:1.05cqw;color:var(--sub);line-height:1.6}
+#pk .gc.top{align-items:flex-start;transform:translateY(-.9cqw)}
+#pk .gc.top .dl{margin-top:.9cqw}
+#pk .gc .tx img.sub{display:block;width:100%;margin-top:1cqw;border-radius:1cqw;box-shadow:0 .8cqw 2cqw rgba(0,0,0,.18)}
+#pk .dsrow>.panel{display:flex;flex-direction:column}
+#pk .grpcards{flex:1;align-items:stretch}
+#pk .grpcards div{display:flex;flex-direction:column;justify-content:space-between;padding:1.4cqw 1.4cqw 1.2cqw}
+#pk .dsrow>.panel .typo{flex:1}
+#pk .dsrow>.panel:has(.sizes),#pk .dsrow>.panel:has(img[style*="width:4cqw"]){justify-content:center}
+#pk .gc .tx img.sub{box-sizing:border-box;padding:.8cqw;background:#121110;border-radius:1.2cqw}
+#pk .goal div{line-height:1.6;text-wrap:balance;word-break:keep-all}
+#pk .usecase{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;margin:2.6cqw auto 0}
+#pk .usecase div{background:#fff;border-radius:1.2cqw;padding:1.2cqw 1.4cqw;font-size:1.05cqw;font-weight:700;text-align:left}
+#pk .usecase small{display:block;font-size:.8cqw;color:#5f6b00;font-weight:800;margin-bottom:.3cqw}
+#pk .goal.goal2{display:grid!important;grid-template-columns:repeat(4,1fr)!important}
+#pk .goal.goal2>div{border-top:2px solid #111;padding-top:1cqw}
+#pk .fh{position:relative;height:58cqw;overflow:hidden;background:#121110;color:#F4F1EA}
+#pk .fh .glow{position:absolute;left:49cqw;top:-2cqw;width:46cqw;height:54cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(233,255,63,.22),rgba(233,255,63,.075) 50%,rgba(233,255,63,0));filter:blur(1cqw);pointer-events:none}
+#pk .fh .grain{position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.035),transparent 55%);pointer-events:none}
+#pk .fh .tag{position:absolute;left:7cqw;top:8cqw;font-size:1.05cqw;font-weight:600;color:#9A958C;letter-spacing:.02em;display:flex;align-items:center;gap:.8cqw}
+#pk .fh .tag::before{content:"";width:.55cqw;height:.55cqw;border-radius:50%;background:#E9FF3F;box-shadow:0 0 .8cqw rgba(233,255,63,.7)}
+#pk .fh .wm{position:absolute;left:7cqw;top:10cqw;font-family:"Gaegu";font-weight:700;font-size:14.8cqw;line-height:1;color:#E9FF3F;letter-spacing:-.01em;text-shadow:0 0 5cqw rgba(233,255,63,.18)}
+#pk .fh .copy{position:absolute;left:7cqw;top:28.2cqw;width:42cqw}
+#pk .fh .copy h1{margin:0;font-size:2.75cqw;font-weight:800;letter-spacing:-.04em;line-height:1.3;color:#F4F1EA}
+#pk .fh .copy p{margin-top:1.5cqw;font-size:1.3cqw;font-weight:500;color:#9A958C;letter-spacing:-.01em;line-height:1.5}
+#pk .fh .meta{position:absolute;left:7cqw;right:7cqw;bottom:3.6cqw;display:grid;grid-template-columns:.8fr 1.25fr 1.2fr 1.3fr;gap:2.4cqw;border-top:1px solid #2e2b28;padding-top:1.4cqw;font-size:1cqw;line-height:1.5;color:#d9d5cd;z-index:5}
+#pk .fh .meta b{display:block;color:#E9FF3F;font-size:.9cqw;font-weight:700;margin-bottom:.35cqw;letter-spacing:.04em}
+#pk .fh .ph{position:absolute;transform-origin:50% 50%}
+#pk .fh .ph .iph{box-shadow:2.4cqw 3.2cqw 4cqw rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04),inset 0 0 0 2px #2d2d2d}
+#pk .fh .p1{left:53.9cqw;top:15.2cqw;width:12.6cqw;transform:rotate(14deg);z-index:1}
+#pk .fh .p2{left:64.2cqw;top:9.2cqw;width:15cqw;transform:rotate(14deg);z-index:3}
+#pk .fh .p3{left:77.1cqw;top:8.4cqw;width:12.6cqw;transform:rotate(14deg);z-index:2}
+#pk .fh .p1 .iph::after,#pk .fh .p3 .iph::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(18,17,16,.38)}
+#pk .grays{margin-top:0!important}
+#pk .pal{gap:1.8cqw!important;grid-template-columns:repeat(6,1fr)!important}
+#pk .gcol{display:grid;grid-template-columns:1fr 2fr;gap:.8cqw;margin-top:1.6cqw}
+#pk .gcol .lime{background:#E9FF3F;border-radius:1cqw;padding:1cqw 1.2cqw;display:flex;flex-direction:column;justify-content:space-between;font-family:"Gaegu";font-weight:700;font-size:1.15cqw;color:#111;min-height:9cqw}
+#pk .gcol .lime small{font-family:Pretendard;font-size:.8cqw;font-weight:600;opacity:.75}
+#pk .gcol .six{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.8cqw}
+#pk .gcol .six div{border-radius:.9cqw;padding:.7cqw .9cqw;display:flex;flex-direction:column;justify-content:flex-end;font-size:.8cqw;font-weight:700;color:#111;min-height:4.1cqw}
+#pk .closing:after{content:"";position:absolute;inset:0;background:rgba(18,17,16,.35);z-index:1;pointer-events:none}
+#pk .closing .end{z-index:2}
+#pk .mainc{display:grid;grid-template-columns:2fr 1fr}
+#pk .mainc .top{height:6.4cqw!important}
+#pk .mainc .subs div{height:6.4cqw!important}
+#pk .dsrow>.panel.ctr{justify-content:center}
+#pk .comps{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;margin-top:1.4cqw}
+#pk .comps figure{margin:0}
+#pk .comps img{width:100%;display:block;border-radius:.9cqw}
+#pk .comps figcaption{font-size:.8cqw;color:#9A958C;margin-top:.4cqw}
+#pk .cgrid{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:end;gap:1cqw}
+#pk .cgrid .ci{display:flex;flex-direction:column;align-items:flex-start;gap:.7cqw}
+#pk .cgrid .ci p{font-size:.85cqw;font-weight:700;color:#eceae6;margin:0}
+#pk .cgrid .ci small{display:block;font-weight:500;color:#9A958C;font-size:.75cqw;margin-top:.15cqw}
+#pk .gcol .lime{min-height:0!important}
+#pk .gcol .six div{min-height:3.2cqw!important}
+#pk .panel.ctr{justify-content:flex-start!important}
+#pk .panel.ctr>div{flex:1;align-content:center}
+#pk .pa b{line-height:1.15!important}
+#pk .pa .sm{display:block;line-height:1.3!important;margin-top:.25cqw}
+#pk .cgrid{grid-template-columns:repeat(4,auto)!important;justify-content:space-between!important;align-items:start!important;gap:1cqw!important}
+#pk .cgrid .ci{gap:0!important}
+#pk .cgrid .ci>span{align-self:flex-start}
+#pk .cgrid .ci .cst{height:4cqw;display:flex;align-items:center}
+#pk .cgrid .ci p{margin-top:.6cqw!important}
+#pk .comps{gap:1.2cqw!important;margin-top:1.8cqw!important}
+#pk .comps figure .tile2{height:4.6cqw;background:#0B0B0A;border:1px solid #2E2B27;border-radius:1cqw;display:flex;align-items:center;justify-content:center;padding:.5cqw;overflow:hidden}
+#pk .comps figure .tile2 img{max-height:100%;width:auto;max-width:100%;border-radius:.7cqw}
+#pk .comps figcaption{font-size:.85cqw!important;font-weight:700;color:#eceae6!important;margin-top:.6cqw!important}
+#pk .comps figcaption small{display:block;font-weight:500;color:#9A958C;font-size:.75cqw;margin-top:.15cqw}
+#pk{--ink:#171717;--sub:#727272;--lime:#E6E3DC;--dk:#171717;--card:#232220;--paper:#F5F4F0;--line:#e2e0da}
+#pk{font-family:"Pretendard",-apple-system,sans-serif}
+#pk .h,#pk .ttl,#pk .num,#pk .aa,#pk .icard h4,#pk .pair .lb,#pk .node .nl,#pk .ia .root,#pk .ia .col h5,#pk .op{font-family:"Gaegu",sans-serif;font-weight:700}
+#pk .h{font-size:3.6cqw;line-height:1.2}
+#pk .eb{color:#727272}
+#pk .dark .eb{color:#bdb9b2}
+#pk .ia .root{background:#fff!important;color:#111!important}
+#pk .ia .col li.m{border-color:#fff!important;color:#fff!important;font-weight:700}
+#pk .hero .meta b{color:#bdb9b2!important}
+#pk .node .nd,#pk .sec:not(.dark) .nd{background:#171717!important;box-shadow:0 0 0 .45cqw rgba(0,0,0,.08)!important}
+#pk .node .nl,#pk .sec:not(.dark) .nl{color:#171717!important}
+#pk .soft{background:#F5F4F0!important}
+#pk .node .nl{font-size:1.9cqw!important;height:3cqw!important}
+#pk .pair .lb{font-size:2cqw!important;color:#171717!important}
+#pk .dark .pair .lb{color:#fff!important}
+#pk .iph{position:relative;width:var(--w);padding:calc(var(--w)*.011);border-radius:15.5%/7.2%;background:linear-gradient(90deg,#55555a 0%,#2a2a2d 6%,#1b1b1d 50%,#2a2a2d 94%,#55555a 100%);box-shadow:0 2cqw 3.4cqw -1cqw rgba(0,0,0,.35)}
+#pk .iph .bz{background:#000;border-radius:14.6%/6.8%;padding:3.2%}
+#pk .iph .scr{position:relative;border-radius:12%/5.5%;overflow:hidden;background:#fff;container-type:inline-size}
+#pk .iph .scr>img{width:100%;border-radius:0}
+#pk .iph .isl{position:absolute;left:50%;top:1.9%;width:29%;height:3%;transform:translateX(-50%);background:#000;border-radius:99px}
+#pk .iph .tm{position:absolute;left:12%;top:2.3%;font:600 5.6cqw/1 -apple-system,"SF Pro Text","Pretendard",sans-serif;color:#111}
+#pk .iph .ic{position:absolute;right:8%;top:2.7%;width:19%}
+#pk .iph .hb{position:absolute;left:50%;bottom:.8%;width:34%;height:.5%;transform:translateX(-50%);background:#111;border-radius:99px}
+#pk .hero{height:56cqw}
+#pk .hero .big{left:7cqw;right:auto;top:8cqw;text-align:left;font-size:17cqw;color:#fff;font-family:"Gaegu";font-weight:700}
+#pk .hero .hp1{position:absolute;left:55cqw;top:6cqw;transform:rotate(-5deg);z-index:2}
+#pk .hero .hp2{position:absolute;left:73cqw;top:10cqw;transform:rotate(6deg);z-index:1}
+#pk .hero .sub{bottom:12cqw}
+#pk .ani{display:inline-block;position:relative;width:var(--s,8cqw);aspect-ratio:1;font-style:normal;vertical-align:bottom}
+#pk .ani .in{position:absolute;inset:0;transform:scale(var(--fs,1))}
+#pk .ani img{width:100%;height:100%;object-fit:contain}
+#pk .ani .eye{position:absolute;border-radius:50%;background:#FFFEFA;overflow:hidden}
+#pk .ani .pu{position:absolute;left:26%;top:26%;width:48%;height:48%;border-radius:50%;background:#171717;transition:transform .11s linear}
+#pk .ani.noeye .eye{display:none}
+#pk .ani.eyeonly img{visibility:hidden}
+#pk .ani.eyeonly .eye{box-shadow:0 0 0 .12cqw #171717}
+#pk .icard .ii{background:#F3F1EC}
+#pk .icard .ii img{width:2.6cqw}
+#pk .wall{display:grid;grid-template-columns:repeat(12,1fr);gap:.4cqw .9cqw;margin:4cqw auto 0;max-width:80cqw}
+#pk .wall .ani{width:100%}
+#pk .layers{display:flex;align-items:center;justify-content:center;gap:1.6cqw;margin-top:4.4cqw}
+#pk .layers .op{font-size:3cqw}
+#pk .layers figure{margin:0;text-align:center}
+#pk .layers figcaption{font-size:1cqw;color:var(--sub);margin-top:.7cqw;line-height:1.4}
+#pk .layers figcaption b{display:block;color:var(--ink);font-size:1.2cqw}
+#pk .frame{background:#fff;border-radius:1.4cqw;padding:.6cqw;box-shadow:0 0 0 1px #e4e2dc}
+#pk .limbs{display:flex;justify-content:center;gap:3.4cqw;margin-top:3cqw;align-items:flex-end}
+#pk .limbs figure{margin:0;text-align:center}
+#pk .limbs figure>img{width:8cqw}
+#pk .limbs figcaption{font-size:1cqw;color:var(--sub);margin-top:.4cqw}
+#pk .strip{display:flex;justify-content:center;gap:1.2cqw;margin-top:4.4cqw}
+#pk .strip img{width:10cqw;border-radius:1cqw}
+#pk .bens{display:flex;justify-content:center;flex-wrap:wrap;gap:.8cqw;margin-top:4cqw}
+#pk .bens span{display:flex;align-items:center;gap:.6cqw;background:#fff;border-radius:99px;padding:.6cqw 1.2cqw;font-size:1.02cqw;font-weight:700;box-shadow:0 .2cqw .8cqw rgba(0,0,0,.05)}
+#pk .bens img{width:1.8cqw}
+#pk .closing .tilt .iph{box-shadow:none}
+#pk .panel img{display:block}
+#t-end{background:#121110;color:#F4F1EA;padding:13cqw 7cqw;text-align:center}
+#t-end .ty{font-size:3.6cqw;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+#t-end .who{font-size:1.25cqw;color:#9A958C;margin-top:1.6cqw;font-weight:600}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+</head>
+<body>
+<div class="wrap">
+<section class="ab2" id="a-main">
+  <div class="top">
+        <div class="txt">
+      <p class="abt">About Me</p>
+      <p class="intro">사용자가 고민하지 않아도 되는 <em>직관적인 UX</em>를,<br>각 서비스의 특성에 맞는 <em>UI</em>를 디자인합니다.</p>
+      <p class="para">사용자가 직관적이고 편리하게 사용할 수 있도록 항상 고민하고 디벨롭합니다.<br>개발 경험이 있어 구현 가능한 화면을 고민하고, 개발자와의 협업이 수월합니다.<br>지금은 기획부터 배포까지 직접 한 앱 2개를 운영하고 있습니다.</p>
+      <p class="who"><b>김진경</b><span>trlawlsrudt@gmail.com</span></p>
+    </div>
+  </div>
+  <div class="cols3">
+    <div><h5>Experience</h5>
+      <p><b>PHP 백엔드 개발 · UI/UX 기획</b><span>디지털헤럴드 · 1년 3개월</span></p>
+    </div>
+    <div><h5>Projects</h5>
+      <p><b>Wake · 픽콩</b><span>개인 앱 · 기획부터 iOS·Android 출시</span></p>
+      <p><b>팀 프로젝트 4개</b><span>팀장 · 풀스택</span></p>
+    </div>
+    <div><h5>Skills</h5>
+      <p><b>Design</b><span>Figma, Illustrator</span></p>
+      <p><b>Dev</b><span>PHP, JavaScript, Flutter, Git</span></p>
+      <p><b>DB · Server</b><span>Supabase, Firebase, MySQL, MSSQL</span></p>
+      <p><b>AI</b><span>Claude, Codex, Cursor</span></p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="fh" id="s-hero">
+<div class="glow"></div><div class="grain"></div>
+<div class="wm">Wake</div>
+<div class="copy"><h1>친구가 누르면,<br>무음이어도 울리는 알람</h1><p>+ 목소리 · 영상 · 미션으로 깨우는 것 자체를 놀이로</p></div>
+<div class="ph p1"><div class="iph" style="--bz:.45cqw;width:100%"><img src="o/group.jpg"></div></div>
+<div class="ph p2"><div class="iph" style="--bz:.52cqw;width:100%"><img src="o/ringing.jpg"></div></div>
+<div class="ph p3"><div class="iph" style="--bz:.45cqw;width:100%"><img src="o/waking.jpg"></div></div>
+<div class="meta">
+<div><b>기간</b>2026.09 – 운영 중</div>
+<div><b>역할</b>기획 · UX/UI · 개발 · 출시 (1인, 100%)</div>
+<div><b>플랫폼</b>iOS · Android · 스토어 9개 언어</div>
+<div><b>도구</b>Flutter · Supabase · Firebase · Claude Code</div>
+</div>
+</section>
+
+<section class="sec paper c" id="s-problem">
+  <p class="eb">01 · 문제 정의</p>
+  <h2 class="h">친구를 깨워주고 싶어도,<br>무음이면 아무것도 닿지 않는다</h2>
+  <p class="d">늦잠 자는 친구를 깨우는 가장 흔한 방법은 전화와 메시지다.<br>그런데 깊이 잠든 사람의 폰은 무음이나 집중모드인 경우가 많고, 깨운 쪽은 상대가 일어났는지 알 길이 없다.</p>
+  <div class="g3 mt pc" style="text-align:left">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13.7 21a2 2 0 0 1-3.4 0"/><path d="M18 8a6 6 0 0 0-9.3-5"/><path d="M6 8c0 7-3 9-3 9h13"/><path d="M2 2l20 20"/></svg></div><h4>무음이면 안 닿는다</h4><p class="sm">전화와 메시지는 무음·집중모드에 막힌다.<br>깨우려는 쪽이 할 수 있는 게 없다.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/></svg></div><h4>혼자 맞춘 알람은 끈다</h4><p class="sm">반쯤 잠든 채 끄고 다시 잔다.<br>내 알람에는 '누가 기다린다'는 압박이 없다.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div><h4>일어났는지 모른다</h4><p class="sm">깨운 쪽은 확인할 방법이 없어 전화를 몇 번이고 다시 건다.</p></div>
+  </div>
+  <div class="hmw"><span>어떻게 하면</span><p>친구가 무음이나 집중모드여도 확실하게, 계속 깨울 수 있을까?</p></div>
+</section>
+
+<section class="sec dark c" id="s-research">
+  <p class="eb">02 · 데스크 리서치</p>
+  <h2 class="h">알람이 안 울리는 이유는<br>사람보다 <span style="color:var(--lime)">폰 설정</span>에 있었다</h2>
+  <p class="d">알람 관련 커뮤니티 글, 앱 리뷰와 개발사 답변, 기사를 모아 보니 같은 이야기가 반복됐다.</p>
+  <div class="g3 mt" style="text-align:left">
+    <div class="card"><p class="q">업데이트 뒤 수면 모드가 설정 시간을 넘겨 켜져 있어서, 알람이 울리지 않았다.</p><span class="src">삼성 멤버스 커뮤니티 사례 요약</span></div>
+    <div class="card"><p class="q">iOS 정책상 특정 조건이 겹치면 알람 소리가 나지 않을 수 있다.</p><span class="src">알라미 App Store 개발사 답변 요약</span></div>
+    <div class="card"><p class="q">같은 알람음을 계속 들으면 뇌가 익숙해져 반응이 둔해진다.</p><span class="src">GQ Korea 기사 요약</span></div>
+  </div>
+  <p class="sm" style="margin-top:3cqw;font-size:1.15cqw;color:#d7d4ce">→ 확실히 울리는 것, 그리고 익숙하지 않은 소리(친구 목소리)가 필요하다.</p>
+</section>
+
+<section class="sec paper" id="s-persona">
+  <div class="c"><p class="eb">03 · 페르소나</p>
+  <h2 class="h">사용자는 두 명이다</h2>
+  <p class="d">같은 순간, 한 명은 폰을 쥐고 기다리고 한 명은 반쯤 잠들어 있다. 두 사람에게 필요한 화면은 정반대다.</p></div>
+  <div class="g2 mt">
+    <div class="card">
+      <div class="pa"><span class="av" style="background:#59ffb0">지</span><div><b>지훈, 23</b><span class="sm">깨우는 사람 · 가상 페르소나</span></div></div>
+      <div class="row"><span>상황</span><span>같이 가기로 한 친구가 연락두절 상태다.</span></div>
+      <div class="row"><span>니즈</span><span>버튼 한 번에 확실히 울리고, 일어났는지 바로 알고 싶다.</span></div>
+      <div class="row"><span>설계</span><span>친구 고르기와 깨우기 버튼을 가장 크게. 울리는 과정을 실시간으로.</span></div>
+    </div>
+    <div class="card" style="background:var(--dk);color:#eceae6">
+      <div class="pa"><span class="av" style="background:#ff7a59">와</span><div><b>와키, 23</b><span class="sm" style="color:#98948d">깨워지는 사람 · 가상 페르소나</span></div></div>
+      <div class="row" style="border-color:#2e2b28"><span style="color:var(--lime)">상황</span><span>무음으로 자다가 울리는 폰을 잡은 채 반쯤 잠들어 있다.</span></div>
+      <div class="row" style="border-color:#2e2b28"><span style="color:var(--lime)">니즈</span><span>누가 깨웠는지 알고 한 번에 끄고 싶다. 아무나 날 깨우는 건 싫다.</span></div>
+      <div class="row" style="border-color:#2e2b28"><span style="color:var(--lime)">설계</span><span>알람 화면엔 버튼 하나. 내가 허용한 친구만 깨울 수 있게.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="s-comp" style="padding-top:4cqw">
+  <div class="c"><p class="eb">04 · 경쟁 서비스 분석</p>
+  <h2 class="h">깨우는 방법은 많지만,<br>세 가지를 다 하는 건 없었다</h2></div>
+  <table class="mx">
+    <tr><th>서비스</th><th>깨우는 사람</th><th>무음·집중모드에서 울림</th><th>일어났는지 확인</th><th>참여하는 재미</th></tr>
+    <tr><td><b>기본 시계 앱</b></td><td>나 혼자</td><td><span class="ox o">○</span></td><td><span class="ox x">✕</span></td><td><span class="ox x">✕</span></td></tr>
+    <tr><td><b>미션 알람</b> <span class="sm">알라미</span></td><td>나 혼자</td><td><span class="ox t">△</span></td><td><span class="ox t">△</span></td><td><span class="ox t">△</span></td></tr>
+    <tr><td><b>전화 · 메시지</b></td><td>아는 친구</td><td><span class="ox x">✕</span></td><td><span class="ox x">✕</span></td><td><span class="ox t">△</span></td></tr>
+    <tr><td><b>소셜 알람</b> <span class="sm">웨이키(해외)</span></td><td>모르는 사람</td><td><span class="ox t">△</span></td><td><span class="ox o">○</span></td><td><span class="ox t">△</span></td></tr>
+    <tr class="me"><td>Wake</td><td>아는 친구</td><td><span class="ox">○</span></td><td><span class="ox">○</span></td><td><span class="ox">○</span></td></tr>
+  </table>
+  <div class="lg"><span style="margin-right:auto">Wake의 무음 울림은 iOS 26 이상·Android 기준 (iOS 17~25는 시간 민감 알림)</span><span>○ 지원</span><span>△ 부분·조건부</span><span>✕ 없음</span></div>
+  <div class="g2" style="margin-top:3.4cqw">
+    <div class="card"><p class="eb" style="margin-bottom:.6cqw">발견</p><p class="sm" style="font-size:1.1cqw;color:#c9c6c0">'아는 사람이 깨운다'는 관계의 힘과 '무음도 뚫는다'는 확실함을 함께 주는 앱은 없었다.</p></div>
+    <div class="card"><p class="eb" style="margin-bottom:.6cqw">기술 확인</p><p class="sm" style="font-size:1.1cqw;color:#c9c6c0">iOS 26의 AlarmKit부터 다른 앱 알람도 무음·집중모드를 뚫을 수 있게 됐다. 가능한지부터 확인하고 시작했다.</p></div>
+  </div>
+  <p class="sm" style="margin-top:2cqw">출처: App Store 알라미 소개 · Fast Company, TechCrunch 웨이키 기사(2014) · Apple WWDC25 AlarmKit 세션, MacRumors</p>
+</section>
+
+
+<section class="sec paper c" id="s-concept">
+  <p class="eb">05 · 핵심 컨셉</p>
+  <h2 class="h">친구 폰을 내가 직접 울린다.<br>거기에 깨우는 재미를 붙였다</h2>
+  <p class="d">아침에 못 일어나는 친구뿐 아니라, 약속 시간인데 연락이 안 될 때나 발표 직전 팀원이 잠수 탔을 때도 쓸 수 있다. 다만 누르기만 하는 알람은 금방 질리니까, 깨우는 쪽이 고르고 꾸미는 재미를 더했다.</p>
+  <div class="usecase">
+    <div><small>아침</small>못 일어나는 친구를 직접 깨운다</div>
+    <div><small>약속</small>만나기로 했는데 연락이 끊겼을 때</div>
+    <div><small>발표 · 마감</small>팀원이 연락 두절일 때</div>
+  </div>
+  <div class="ic4"><div class="icard"><div class="ii"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></div><span class="who">깨우는 쪽</span><h4>목소리 녹음</h4><p>벨소리 대신 내 한마디가 끌 때까지 반복된다. 누가 깨우는지 목소리로 바로 안다.</p></div><div class="icard"><div class="ii"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4z"/></svg></div><span class="who">깨우는 쪽</span><h4>영상 알람</h4><p>내가 찍은 영상 5초를 친구 알람 화면에. 깨우는 것 자체가 장난이 된다.</p></div><div class="icard"><div class="ii"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div><span class="who">깨우는 쪽</span><h4>미션 걸기</h4><p>깨우는 사람이 수학 문제나 직접 낸 문제를 건다. 정답을 맞혀야 알람이 꺼진다.</p></div><div class="icard"><div class="ii"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M2 4l2 2M22 4l-2 2"/></svg></div><span class="who">일어나는 쪽</span><h4>일어날 때까지 울림</h4><p>무음·집중 모드여도 울리고, 잠금화면에서 밀어도 꺼지지 않는다. ‘일어났다’를 눌러야 멈춘다.</p></div></div>
+  <div class="goal goal2" style="text-align:left">
+    <div><b>깨우는 쪽 → 더 재밌게</b>누르기만 하는 게 아니라 목소리, 영상, 미션으로 '어떻게 깨울지'를 고르는 재미</div>
+    <div><b>일어나는 쪽 → 확실하게</b>무음이어도, 밀어서 넘겨도 끝나지 않는다. 급할 때 믿고 누를 수 있게</div>
+  </div>
+</section>
+
+
+<section class="sec c" id="s-ds" style="background:#E8E6DF">
+  <div class="c"><p class="eb">06 · 디자인 시스템</p>
+  <h2 class="h">시끄럽고 장난스럽게.<br>다크 바탕에 형광 노랑 하나.</h2>
+  <p class="d">첫날 디자인 캔버스에 적은 방향이다. 반쯤 뜬 눈에도 보이게 대비를 가장 크게 잡고,<br>노랑이 있는 곳이 곧 눌러야 하는 곳이 되도록 강조색은 하나만 썼다.<br>사람은 여섯 가지 색, 그룹은 기본 노랑을 더한 일곱 가지 색으로 구분한다.</p></div>
+  <div class="dsx">
+    <div class="dsrow">
+      <div class="panel">
+        <h5>메인 컬러</h5>
+        <div class="mainc">
+          <div class="top"><span>Accent · 형광 노랑</span><span style="font-size:1.4cqw">#E9FF3F</span></div>
+          <div class="subs">
+                        <div style="background:#FF6B5B;color:#111"><b>Danger</b>#FF6B5B · 실패·경고</div>
+          </div>
+        </div>
+        <h5 style="margin-top:1.8cqw">그레이스케일</h5>
+        <div class="grays">
+          <div style="background:#0B0B0A;color:#ccc"><b>Bg Deep</b>#0B0B0A</div>
+          <div style="background:#121110;color:#ccc"><b>Bg</b>#121110</div>
+          <div style="background:#1C1A18;color:#ccc"><b>Card</b>#1C1A18</div>
+          <div style="background:#2E2B27;color:#ccc"><b>Line</b>#2E2B27</div>
+          <div style="background:#9A958C;color:#111"><b>Muted</b>#9A958C</div>
+          <div style="background:#F4F1EA;color:#111"><b>Fg</b>#F4F1EA</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h5>그룹 · 프로필 색</h5>
+        <div class="pal">
+          
+          <div><i style="background:#FF7A59">와</i>코랄<br>#FF7A59</div>
+          <div><i style="background:#59B7FF">서</i>블루<br>#59B7FF</div>
+          <div><i style="background:#B98CFF">현</i>퍼플<br>#B98CFF</div>
+          <div><i style="background:#59FFB0">지</i>민트<br>#59FFB0</div>
+          <div><i style="background:#FFC259">예</i>옐로<br>#FFC259</div>
+          <div><i style="background:#FF59B4">도</i>핑크<br>#FF59B4</div>
+        </div>
+        <div class="gcol"><div class="lime">그룹 기본<small>노랑 · #E9FF3F</small></div><div class="six">
+          <div style="background:#FF7A59">코랄</div><div style="background:#59B7FF">블루</div><div style="background:#B98CFF">퍼플</div>
+          <div style="background:#59FFB0">민트</div><div style="background:#FFC259">옐로</div><div style="background:#FF59B4">핑크</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="dsrow">
+      <div class="panel">
+        <h5>타이포그래피</h5>
+        <div class="typo">
+          <div class="c"><p class="aa">가</p><p class="sm" style="margin-top:.6cqw">Black Han Sans</p></div>
+          <table class="hier">
+            <tr><td>시간</td><td class="ttl" style="font-size:2.4cqw">오전 7:05</td></tr>
+            <tr><td>제목·버튼</td><td class="ttl" style="font-size:1.6cqw">와키 깨우기</td></tr>
+            <tr><td>본문·정보</td><td style="font-family:'IBM Plex Sans KR';font-weight:600;font-size:1.2cqw">마지막 깨움 : 2일 전 · 14번 깨워짐</td></tr>
+            <tr><td>보조</td><td style="font-family:'IBM Plex Sans KR';font-weight:600;font-size:1cqw;color:#9A958C">지금 당장 · 무음이어도 울려요</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="panel" style="background:#121110;color:#eceae6">
+        <h5 style="color:var(--lime)">컴포넌트</h5>
+        <div class="cgrid">
+          <div class="ci"><div class="cst"><span class="ttl" style="background:#E9FF3F;color:#111;border-radius:1.2cqw;padding:1cqw 2.4cqw;font-size:1.3cqw">와키 깨우기</span></div><p>메인 버튼<small>깨우기 · 울려! · 저장</small></p></div>
+          <div class="ci"><div class="cst"><span class="ttl" style="background:#121110;color:#E9FF3F;border:1.5px solid #3a3733;border-radius:1.2cqw;padding:.9cqw 2cqw;font-size:1.2cqw">일어났다</span></div><p>다크 버튼<small>노란 화면 위 버튼</small></p></div>
+          <div class="ci"><div class="cst"><span style="background:#E9FF3F;color:#111;border-radius:99px;padding:.45cqw 1.1cqw;font-size:.95cqw;font-weight:700">선택됨</span></div><p>배지<small>선택 · Wake+</small></p></div>
+          <div class="ci"><div class="cst"><span style="background:#1C1A18;border:1px solid #2E2B27;border-radius:1cqw;padding:.75cqw 1.3cqw;font-size:.95cqw">기록 · 예약</span></div><p>보조 버튼<small>순위 · 기록 이동</small></p></div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="dsrow">
+      <div class="panel ctr" style="background:#121110;color:#eceae6">
+        <h5 style="color:var(--lime)">로고 · 앱 아이콘</h5>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:2cqw;align-items:center">
+          <div class="board" style="margin:0;padding:1.4cqw;grid-template-columns:auto;border-radius:1cqw"><div class="cons" style="width:10cqw;margin:0"><img src="p/wake_icon_ship.png" alt="Wake 앱 아이콘"><svg viewBox="-8 -8 116 116" aria-hidden="true"><g fill="none" stroke="#E9FF3F" stroke-width=".45"><rect x="0" y="0" width="100" height="100" stroke-dasharray="2 2"/><circle cx="50" cy="50" r="50" opacity=".6"/><circle cx="50" cy="50" r="37" opacity=".6" stroke-dasharray="2 1.5"/><line x1="50" y1="-6" x2="50" y2="106" opacity=".5"/><line x1="-6" y1="50" x2="106" y2="50" opacity=".5"/><line x1="-6" y1="52" x2="106" y2="52" stroke="#ff7a59" stroke-width=".6"/></g></svg></div></div>
+          <div><p style="font-size:1.25cqw;font-weight:800;margin-bottom:.4cqw">말풍선 + 알람 시계</p><p class="sm" style="color:#bdb9b2">'친구가 말을 걸어 깨운다'를 한 모양으로. 시계를 총 2% 아래로 내려 말풍선 꼬리까지 무게 중심을 맞췄다.</p></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h5>아이콘 크기 테스트</h5>
+        <div style="display:flex;gap:2cqw;align-items:flex-end">
+          <div class="c"><img src="p/wake_icon_ship.png" alt="" style="width:12cqw;border-radius:22.37%"><p class="sm">120px</p></div>
+          <div class="c"><img src="p/wake_icon_ship.png" alt="" style="width:8cqw;border-radius:22.37%"><p class="sm">80px</p></div>
+          <div class="c"><img src="p/wake_icon_ship.png" alt="" style="width:6cqw;border-radius:22.37%"><p class="sm">60px</p></div>
+        </div>
+        <p class="sm" style="margin-top:1.2cqw">아이콘 라임 #E3FB48 · 그림자 #7D8D01 · 바탕 #121110(앱 배경과 같은 색)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark c" id="s-ia">
+  <p class="eb">07 · 정보 구조</p>
+  <h2 class="h">초대받은 사람은 화면 4장이면 첫 깨우기까지 간다</h2>
+  <p class="d">가입 없이 이름만 넣고 초대 코드로 들어와 바로 첫 깨우기까지 가도록,<br>처음 지나가는 화면(라임 테두리)을 최소로 묶었다.</p>
+  <div class="ia" style="text-align:left">
+    <div class="root">Wake</div><div class="bus"></div>
+    <div class="cols">
+      <div class="col"><h5>시작</h5><ul><li class="m">시작 (이름만)</li><li>권한 안내 (Android)</li><li>계정 연결</li></ul></div>
+      <div class="col"><h5>홈 · 그룹</h5><ul><li class="m">홈 · 그룹 목록</li><li class="m">친구 고르기</li><li>새 그룹 · 초대 코드</li><li>그룹 설정</li><li>늦잠 순위</li><li>기록 · 예약</li></ul></div>
+      <div class="col"><h5>깨우기</h5><ul><li class="m">깨우기 시트</li><li>목소리 녹음</li><li>영상 알람</li><li>미션</li><li>울리는 중</li><li>결과</li></ul></div>
+      <div class="col"><h5>받는 쪽</h5><ul><li>알람 울림</li><li>일어났다 · 5분만</li></ul></div>
+      <div class="col"><h5>내 알람 · 설정</h5><ul><li>나를 깨우는 알람</li><li>녹음 보관함</li><li>Wake+</li><li>내 설정 · 도움말</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper c" id="s-onb">
+  <p class="eb">08 · 시작 · 초대</p>
+  <h2 class="h">가입 없이 이름만,<br>초대 코드 하나로 그룹에 들어온다</h2>
+  <div class="track" style="grid-template-columns:repeat(4,1fr)">
+    <div class="node"><p class="nl">시작</p><div class="nd"></div><div class="iph" style="width:17cqw;--bz:.55cqw"><img src="o/x_welcome.jpg" alt="시작"></div><p class="cap2"><b>이름만 입력</b>가입 없이 바로 시작 (초대 코드는 선택)</p></div>
+    <div class="node"><p class="nl">친구 초대</p><div class="nd"></div><div class="iph" style="width:17cqw;--bz:.55cqw"><img src="o/x_invite.jpg" alt="친구 초대"></div><p class="cap2"><b>초대 코드</b>24시간이 지나면 새 코드로</p></div>
+    <div class="node"><p class="nl">코드 입력</p><div class="nd"></div><div class="iph" style="width:17cqw;--bz:.55cqw"><img src="o/x_enter_code.jpg" alt="코드 입력"></div><p class="cap2"><b>숫자 8자리</b>참여하면 깨우기 허용까지 한 번에</p></div>
+    <div class="node"><p class="nl">그룹 설정</p><div class="nd"></div><div class="iph" style="width:17cqw;--bz:.55cqw"><img src="o/x_group_settings.jpg" alt="그룹 설정"></div><p class="cap2"><b>이름과 그룹 색</b>그룹 카드 색으로 바로 구분</p></div>
+  </div>
+</section>
+
+<section class="sec dark" id="s-ba">
+  <div class="c"><p class="eb">09 · 개선 과정</p><h2 class="h">AI가 채운 첫 시안에서<br>덜고 또 덜어냈다</h2>
+  <p class="d">첫 시안은 AI로 뽑았더니 횟수, 아바타, 재생 표시, 버튼이 빼곡했다.<br>그래서 하나씩 지우고 ‘일어났다’ 하나만 크게 남겼다.</p></div>
+  <div class="ba">
+    <div><div class="iph"><img src="d/Ringing.jpg" alt="첫 시안"></div><p class="sm c" style="margin-top:1.2cqw">AI 첫 시안 (9/16)</p></div>
+    <div class="ttl" style="font-size:2.6cqw;color:var(--lime);text-align:center">→</div>
+    <div><div class="iph"><img src="o/ringing.jpg" alt="현재 화면"></div><p class="sm c" style="margin-top:1.2cqw">직접 정리한 현재 화면</p></div>
+    <div><p class="eb" style="margin-bottom:1cqw">덜어낸 것 · 바꾼 것</p><ul class="cut">
+      <li><s>14번째 깨움</s><em>뺌</em></li>
+      <li><s>아바타 · 그룹 이름</s><em>뺌</em></li>
+      <li><s>목소리 재생 표시</s><em>뺌</em></li>
+      <li><s>복수 예약 버튼</s><em>뺌</em></li>
+      <li><span>5분만</span><em>버튼 → 글자</em></li>
+      <li><span>일어났다</span><em>남김 · 가장 크게</em></li>
+      <li><span>신고하기</span><em>추가 · 괴롭힘 대비</em></li>
+    </ul></div>
+  </div>
+  <div class="g3" style="margin-top:6cqw">
+    <div class="card"><p class="eb" style="margin-bottom:.6cqw">플랫폼 제약</p><p class="sm" style="font-size:1.05cqw;color:#c9c6c0">iOS 알람은 시스템 화면이라 레이아웃을 바꿀 수 없다. 제목, 버튼 문구, 강조색만 맞추고 '열기'로 앱의 노란 화면에 이어지게 했다.</p></div>
+    <div class="card"><p class="eb" style="margin-bottom:.6cqw">권한</p><p class="sm" style="font-size:1.05cqw;color:#c9c6c0">실기기 테스트에서 '백그라운드 앱 새로고침'이 꺼져 있으면 깨우기가 오지 않았다. 그래서 홈 맨 위에 '내 폰이 안 울릴 수 있어요' 카드를 두고, 꺼진 권한이 있으면 바로 설정으로 이어지게 했다.</p></div>
+    <div class="card"><p class="eb" style="margin-bottom:.6cqw">동의</p><p class="sm" style="font-size:1.05cqw;color:#c9c6c0">아무나 깨우면 괴롭힘이 된다. 상대가 한 번 허용해야 깨울 수 있고, 그룹에서 '서로 깨우기 자동 허용'을 켜면 참여가 곧 허용이다.</p></div>
+  </div>
+</section>
+
+
+
+
+<section class="sec c" id="s-st1" style="background:#fff">
+  <p class="eb">10 · 사용자 흐름 STEP 1 · 홈</p>
+  <h2 class="h">한눈에 파악되는,<br>쉽고 간단한 홈</h2>
+  <p class="d">내 그룹, 오늘 깨운 횟수, 내일 예약, 꺼진 권한까지 한 화면에 담았다.<br>처음 써도 무엇을 눌러야 할지 바로 알 수 있게.</p>
+  <div class="step" style="--w:24cqw;text-align:left">
+    <div class="pw"><div class="iph lt" style="--bz:.75cqw"><img src="o/home.jpg" alt="홈 화면"></div>
+      <div class="pop glow popc" style="width:30cqw;top:54%;background:transparent;border-radius:2.2cqw"><img src="z/h_group2.jpg" alt="그룹 카드 확대"></div>
+    </div>
+    <div class="gc l" style="top:22%"><div class="tx"><b>내 폰이 안 울릴 수 있어요</b>꺼진 권한이 있으면 맨 위에 빨간 테두리로. 누르면 바로 켜는 곳으로(iOS 설정 · Android 권한 안내).</div><span class="dl"></span></div>
+    <div class="gc r" style="top:32.5%"><div class="tx"><b>나 깨워도 됨</b>깨우기를 받을지 말지 토글 하나로 정한다.</div><span class="dl"></span></div>
+    <div class="gc l" style="top:41%"><div class="tx"><b>내 알람</b>친구 목소리나 알람음으로 나를 깨우는 알람.</div><span class="dl"></span></div>
+    <div class="gc r" style="top:62%"><div class="tx"><b>그룹 카드 한 장에 다</b>그룹 색, 멤버, 오늘 깨운 횟수, 내일 예약까지 카드 한 장으로 파악한다.</div><span class="dl"></span></div>
+    <div class="gc l" style="top:91%"><div class="tx"><b>새 그룹</b>아래에 떠 있어 언제든 바로 만든다.</div><span class="dl"></span></div>
+  </div>
+</section>
+
+
+
+<section class="sec paper c" id="s-st2">
+  <p class="eb">11 · 사용자 흐름 STEP 2 · 친구 고르기</p>
+  <h2 class="h">오늘 누구를<br>깨울지 고른다</h2>
+  <p class="d">가장 많이 쓰는 화면이라 단계와 고민을 줄였다. 실수로 엉뚱한 사람을 깨우지 않는 것도 중요했다.</p>
+  <div class="step" style="--w:24cqw;text-align:left">
+    <div class="pw"><div class="iph lt" style="--bz:.75cqw"><img src="o/group.jpg" alt="친구 고르기"></div>
+      <div class="pop glow popc" style="width:30cqw;top:14.5%"><img src="z/g_card.jpg" alt="선택된 친구 카드 확대"></div>
+    </div>
+    <div class="gc l" style="top:21%"><div class="tx"><b>친구 카드 · 선택됨</b>고른 친구는 노란 테두리와 배지. '14번 깨워짐'은 서로 놀리는 재료가 된다.</div><span class="dl"></span></div>
+    <div class="gc r" style="top:46.5%"><div class="tx"><b>깨운 기록</b>마지막 깨움과 깨워진 횟수가 친구마다 쌓인다.</div><span class="dl"></span></div>
+    <div class="gc l" style="top:73%"><div class="tx"><b>순위 · 기록</b>가장 못 일어나는 사람과 기록으로 바로 간다.</div><span class="dl"></span></div>
+    <div class="gc r" style="top:84%"><div class="tx"><b>와키 깨우기</b>엄지가 닿는 아래쪽에 가장 큰 버튼. 고르기 전엔 꺼져 있다.</div><span class="dl"></span></div>
+  </div>
+</section>
+
+
+
+<section class="sec c" id="s-st3" style="background:#fff">
+  <p class="eb">12 · 사용자 흐름 STEP 3 · 언제 울릴지</p>
+  <h2 class="h">미션 걸기, 매주 반복까지<br>깨우는 방법을 한 시트에서 고른다</h2>
+  <p class="d">처음 열면 ‘지금 당장’만 골라져 있다.<br>필요할 때만 목소리, 미션, 시간을 더하고,<br>시간을 정하면 매주 반복까지 걸 수 있다.</p>
+  <div class="step" style="--w:24cqw;text-align:left">
+    <div class="pw"><div class="iph lt" style="--bz:.75cqw"><img src="o/sheet_default.jpg" alt="깨우기 시트 기본 화면"></div>
+    </div>
+  
+    <div class="gc l" style="top:46.5%"><div class="tx"><b>지금 당장</b>기본으로 골라져 있다. 몇 초 안에 울린다.</div><span class="dl"></span></div>
+    <div class="gc r" style="top:56%"><div class="tx"><b>내 목소리로 깨우기</b>녹음해 두면 벨소리 대신 반복 재생.</div><span class="dl"></span></div>
+    <div class="gc l top" style="top:65%"><div class="tx"><b>미션 걸기 · Wake+</b>정답을 맞혀야 알람이 꺼진다. 누르면 고를 수 있는 미션이 펼쳐진다.<img class="sub" src="z/s_mission_sheet.jpg" alt="미션 선택: 수학 문제 쉬움·보통·어려움, 직접 문제"></div><span class="dl"></span></div>
+    <div class="gc r top" style="top:73%"><div class="tx"><b>시간 정해서 · 매주 반복</b>시간을 고르면 매주 반복(Wake+)이 나타나고, 켜면 요일과 기간이 펼쳐진다.<img class="sub" src="z/s_repeat.jpg" alt="매주 반복을 켰을 때 요일과 기간"></div><span class="dl"></span></div>
+  </div>
+</section>
+
+
+
+<section class="sec dark c" id="s-st4">
+  <p class="eb">13 · 사용자 흐름 STEP 4 · 울리는 중</p>
+  <h2 class="h">누른 순간부터 일어날 때까지,<br>두 화면이 실시간으로 이어진다</h2>
+  <p class="d">깨운 사람은 친구 폰에서 무슨 일이 일어나는지 그대로 보고, 반쯤 잠든 받는 사람은 버튼 하나만 찾으면 된다.</p>
+  <div class="pair" style="gap:10cqw">
+    <div><p class="lb">깨운 사람 · 울리는 중</p><div class="step" style="--w:22cqw;width:22cqw;margin:0"><div class="pw"><div class="iph" style="--bz:.7cqw"><img src="o/waking.jpg" alt="울리는 중"></div>
+      <div class="pop glow popc" style="width:27cqw;top:68%;padding:.7cqw 1.2cqw;background:#121110;box-shadow:0 1.6cqw 4cqw rgba(20,20,10,.3),0 0 0 .3cqw var(--lime)"><img src="z/w_status.jpg" alt="진행 상태 확대"></div></div>
+      <div class="gc l" style="top:36%"><div class="tx"><b>누구 폰이 울리는지</b>상대 이름과 경과 시간을 크게</div><span class="dl"></span></div>
+      <div class="gc l" style="top:71%"><div class="tx"><b>실시간 상태</b>알람 보냄 → 울림 → 일어났다 누르기 기다리는 중</div><span class="dl"></span></div>
+      <div class="gc l" style="top:90%"><div class="tx"><b>그만 울리기</b>깨운 쪽이 언제든 멈출 수 있다</div><span class="dl"></span></div></div></div>
+    <div><p class="lb">받는 사람 · 알람 화면</p><div class="step" style="--w:22cqw;width:22cqw;margin:0"><div class="pw"><div class="iph" style="--bz:.7cqw"><img src="o/ringing.jpg" alt="알람 화면"></div></div>
+      <div class="gc r" style="top:42%"><div class="tx"><b>누가 깨웠는지</b>이름만 크게 보여준다</div><span class="dl"></span></div>
+      <div class="gc r" style="top:79%"><div class="tx"><b>일어났다</b>한 번 누르면 끝, 깨운 쪽도 결과로</div><span class="dl"></span></div>
+      <div class="gc r" style="top:89%"><div class="tx"><b>5분만</b>버튼이 아닌 글자로 낮췄다</div><span class="dl"></span></div></div></div>
+  </div>
+  <p class="sm" style="margin-top:4cqw;color:#a7a39d">iOS는 잠금화면 알람의 해 버튼으로 이 화면이 열리고, 슬라이더로 멈춰도 '일어났다'를 누를 때까지 다시 울린다.</p>
+</section>
+
+
+
+<section class="sec paper c" id="s-st5">
+  <p class="eb">14 · 사용자 흐름 STEP 5 · 결과 · 늦잠 순위</p>
+  <h2 class="h">누가 몇 번 깨워졌는지,<br>결과와 순위로 남는다</h2>
+  <p class="d">일어나면 걸린 시간과 5분만 횟수가 바로 보이고,<br>깨워진 횟수는 그룹의 늦잠 순위로 쌓여 친구끼리 놀리는 재미가 된다.</p>
+  <div class="pair" style="gap:10cqw">
+    <div><p class="lb">깨우기 결과</p><div class="step" style="--w:22cqw;width:22cqw;margin:0"><div class="pw"><div class="iph lt" style="--bz:.7cqw"><img src="o/result.jpg" alt="결과"></div>
+      <div class="pop popc" style="width:27cqw;top:60%;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.35)"><img src="z/result_stats.jpg" alt="결과 기록 확대"></div></div>
+      <div class="gc l" style="top:13%"><div class="tx"><b>깨우기 성공</b>누가 일어났는지 크게</div><span class="dl"></span></div>
+      <div class="gc l" style="top:64%"><div class="tx"><b>걸린 시간 · 5분만 횟수</b>얼마나 버텼는지가 놀리는 재료가 된다</div><span class="dl"></span></div></div></div>
+    <div><p class="lb">늦잠 순위</p><div class="step" style="--w:22cqw;width:22cqw;margin:0"><div class="pw"><div class="iph lt" style="--bz:.7cqw"><img src="o/leaderboard.jpg" alt="늦잠 순위"></div>
+      <div class="pop glow popc" style="width:28cqw;top:14.5%"><img src="z/lb_top.jpg" alt="순위 1위 확대"></div></div>
+      <div class="gc r" style="top:19%"><div class="tx"><b>가장 못 일어나는 사람</b>그룹별 깨워진 횟수 순위</div><span class="dl"></span></div>
+      <div class="gc r" style="top:66%"><div class="tx"><b>그룹 전체</b>모두 합쳐 몇 번 깨웠는지</div><span class="dl"></span></div></div></div>
+  </div>
+</section>
+
+
+<section class="sec soft c" id="s-f2">
+  <p class="eb">15 · 참여 장치</p>
+  <h2 class="h">어떻게 깨울지 고르는 재미,<br>끄고 다시 못 자게 하는 장치</h2>
+  <p class="d">깨우는 사람은 목소리나 영상으로 '나답게' 깨우고, 일어나는 사람은 문제를 풀어야 알람을 끌 수 있다.</p>
+  <div class="track" style="grid-template-columns:repeat(3,1fr);gap:4cqw">
+    <div class="node"><p class="nl">목소리 녹음</p><div class="nd"></div>
+      <div class="pw" style="width:20cqw"><div class="iph" style="--bz:.64cqw"><img src="o/record.jpg" alt="녹음"></div></div>
+      <p class="cap2"><b>벨소리 대신 내 목소리</b>무료 3초(처음 10번), Wake+는 10초·무제한<br><span style="font-size:.9cqw">끌 때까지 반복</span></p></div>
+    <div class="node"><p class="nl">영상 알람 · Wake+</p><div class="nd"></div>
+      <div class="pw" style="width:20cqw"><div class="iph" style="--bz:.64cqw"><img src="o/video.jpg" alt="영상 알람"></div></div>
+      <p class="cap2"><b>내가 찍은 영상으로</b>최대 5초를 골라 소리와 함께 친구 알람 화면에<br><span style="font-size:.9cqw">받는 사람 화면 · 영상과 소리가 함께</span></p></div>
+    <div class="node"><p class="nl">미션 · Wake+</p><div class="nd"></div>
+      <div class="pw" style="width:20cqw"><div class="iph" style="--bz:.64cqw"><img src="o/mission.jpg" alt="미션"></div></div>
+      <p class="cap2"><b>맞혀야 꺼진다</b>수학 문제나 깨우는 친구가 직접 낸 문제<br><span style="font-size:.9cqw">받는 사람 화면 · 맞힐 때까지 계속 울림</span></p></div>
+  </div>
+</section>
+
+<section class="sec dark c" id="s-edge">
+  <p class="eb">16 · 예외 상황</p>
+  <h2 class="h">잘 될 때보다 안 될 때가 더 중요했다</h2>
+  <p class="d">알람은 한 번 실패하면 신뢰를 잃는다. 울리지 않은 이유를 숨기지 않고,<br>깨운 사람이 다음에 뭘 해야 할지 바로 알 수 있게 상태마다 화면을 따로 만들었다.</p>
+  <div class="track" style="grid-template-columns:repeat(3,1fr);gap:4cqw"><div class="node"><p class="nl">보내는 중</p><div class="nd"></div><div class="pw" style="width:15cqw"><div class="iph" style="--bz:.5cqw"><img src="o/x_waking_sending.jpg" alt="보내는 중"></div></div><p class="cap2">아직 상대 폰에 닿기 전</p></div><div class="node"><p class="nl">5분만</p><div class="nd"></div><div class="pw" style="width:15cqw"><div class="iph" style="--bz:.5cqw"><img src="o/x_waking_snoozed.jpg" alt="5분만"></div></div><p class="cap2">다시 울릴 시간과 횟수</p></div><div class="node"><p class="nl">응답 없음</p><div class="nd"></div><div class="pw" style="width:15cqw"><div class="iph" style="--bz:.5cqw"><img src="o/x_waking_failed.jpg" alt="응답 없음"></div></div><p class="cap2">2분 동안 못 일어났을 때<span style="display:block;color:#ff7a59;margin-top:.4cqw">"2분 동안 일어나지 않아서 알람이 멈췄어요"</span></p></div></div>
+<div class="track" style="grid-template-columns:repeat(3,1fr);gap:4cqw;margin-top:6cqw"><div class="node"><p class="nl">폰 연결 안 됨</p><div class="nd"></div><div class="pw" style="width:15cqw"><div class="iph" style="--bz:.5cqw"><img src="o/x_waking_no_device.jpg" alt="폰 연결 안 됨"></div></div><p class="cap2">상대에게 앱을 열어 달라고 안내<span style="display:block;color:#ff7a59;margin-top:.4cqw">"와키의 폰에 Wake가 연결돼 있지 않아요"</span></p></div><div class="node"><p class="nl">여러 명 깨우기</p><div class="nd"></div><div class="pw" style="width:15cqw"><div class="iph" style="--bz:.5cqw"><img src="o/x_multi_waking.jpg" alt="여러 명 깨우기"></div></div><p class="cap2">여러 명을 한 번에</p></div><div class="node"><p class="nl">알림 꺼짐</p><div class="nd"></div><div class="pw" style="width:15cqw"><div class="iph" style="--bz:.5cqw"><img src="o/x_notif_off.jpg" alt="알림 꺼짐"></div></div><p class="cap2">못 받은 알람 수와 켜는 방법</p></div></div>
+</section>
+
+<section class="sec paper c" id="s-result">
+  <p class="eb">17 · 결과와 회고</p>
+  <h2 class="h">출시, 그리고 KPT 회고</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;margin-top:4cqw">
+    <div class="card"><p class="num">2</p><p class="sm">플랫폼 출시 · iOS, Android</p></div>
+    <div class="card"><p class="num">9</p><p class="sm">개 언어 스토어 현지화</p></div>
+    <div class="card"><p class="num">44</p><p class="sm">개 화면 · 상태 (현재 앱 기준)</p></div>
+    <div class="card"><p class="num">366</p><p class="sm">커밋 · 9월 16일부터 혼자</p></div>
+  </div>
+  <div class="kpt">
+    <p class="k">Keep</p><div class="b"><ul><li>플랫폼 제약(iOS 시스템 알람 화면) 안에서 바꿀 수 있는 문구·색·앱 화면에 집중했다.</li><li>잘 될 때뿐 아니라 실패·연결 안 됨·알림 꺼짐까지 상태별 화면을 따로 설계했다.</li></ul></div>
+    <p class="k">Problem</p><div class="b"><ul><li>리서치가 공개 자료 중심이라, 실제 사용자의 목소리를 직접 듣지 못했다.</li><li>권한 하나가 꺼져 있으면 알람이 오지 않는 등, 화면 밖 단계가 경험을 크게 좌우했다.</li></ul></div>
+    <p class="k">Try</p><div class="b"><ul><li>목소리·영상·미션 같은 참여 장치가 실제로 다시 쓰게 만드는지 데이터로 확인하고 싶다.</li><li>친구 그룹과 함께 사용성 테스트를 하고, '깨우기부터 일어났다까지 걸린 시간'을 줄이는 방향으로 다듬고 싶다.</li></ul></div>
+  </div>
+</section>
+
+<section class="sec closing" id="s-closing">
+  <div class="tilt">
+    <div class="iph"><img src="o/home.jpg" alt=""></div><div class="iph"><img src="o/group.jpg" alt=""></div><div class="iph"><img src="o/sheet.jpg" alt=""></div><div class="iph"><img src="o/ringing.jpg" alt=""></div><div class="iph"><img src="o/record.jpg" alt=""></div><div class="iph"><img src="o/video.jpg" alt=""></div><div class="iph"><img src="o/leaderboard.jpg" alt=""></div>
+    <div class="iph"><img src="o/x_welcome.jpg" alt=""></div><div class="iph"><img src="o/mission.jpg" alt=""></div><div class="iph"><img src="o/waking.jpg" alt=""></div><div class="iph"><img src="o/result.jpg" alt=""></div><div class="iph"><img src="o/x_invite.jpg" alt=""></div><div class="iph"><img src="o/x_enter_code.jpg" alt=""></div><div class="iph"><img src="o/x_group_settings.jpg" alt=""></div>
+  </div>
+  <div class="end"><p class="ttl" style="font-size:4.4cqw;color:var(--lime)">Wake</p><p class="sm" style="margin-top:.8cqw;color:#98948d">App Store · Google Play 에서 'Wake 친구가 깨우는 알람'</p></div>
+</section>
+
+
+
+<div class="foot"><span>Wake</span><span>App Store · apps.apple.com/kr/app/id6813460066</span></div>
+
+<div id="pk">
+
+<section class="sec dark hero" id="p-hero">
+  <span class="tag"></span>
+  <div class="big">픽콩</div>
+  <div class="iph hp1" style="--w:18cqw"><div class="bz"><div class="scr"><img src="pc/sort_paw.jpg" alt="넘기기 화면"></div></div></div>
+  <div class="iph hp2" style="--w:15.5cqw"><div class="bz"><div class="scr"><img src="pc/home.jpg" alt="홈 화면"></div></div></div>
+  <p class="sub">스와이프로 정리 끝,<br>동물 친구가 같이 정리해주는 사진 앱<span style="display:block;font-size:1.15cqw;font-weight:600;color:#bdb9b2;margin-top:1cqw">사진 · 스크린샷 · 영상 · 비슷한 사진을 한 앱에서</span></p>
+  <div class="meta">
+    <div><b>기간</b>2026.09 – 운영 중</div>
+    <div><b>역할</b>기획 · UX/UI · 개발 · 출시 (1인)</div>
+    <div><b>플랫폼</b>iOS · 스토어 9개 언어</div>
+    <div><b>출시</b>2026.11 · 현재 1.0.5</div>
+  </div>
+</section>
+
+<section class="sec paper c" id="p-feat">
+  <p class="eb">01 · 핵심 기능</p>
+  <h2 class="h">스와이프로 분류부터 정리까지</h2>
+  <div class="ic4">
+    <div class="icard"><div class="ii"><img src="pc/x/b_albums.png" alt=""></div><h4>넘겨서 분류</h4><p>넘기는 쪽 앨범으로 정리,<br>아래 쓰레기통으로 삭제</p></div>
+    <div class="icard"><div class="ii"><img src="pc/x/b_source.png" alt=""></div><h4>한 앱에서 전부</h4><p>사진 · 스크린샷 · 영상 · 특정 앨범</p></div>
+    <div class="icard"><div class="ii"><img src="pc/x/b_similar.png" alt=""></div><h4>비슷한 사진</h4><p>묶어서 한 화면에, 지울 것만 도장</p></div>
+    <div class="icard"><div class="ii"><i class="ani" data-face="f18" style="--s:3.6cqw"></i></div><h4>동물 친구</h4><p>172마리의 다양한<br>동물친구들과 함께 정리</p></div>
+  </div>
+</section>
+
+<section class="sec c" id="p-ds" style="background:#E8E6DF">
+  <p class="eb">02 · 디자인 시스템</p>
+  <h2 class="h">흰색과 검정,<br>컬러는 사진과 동물에게</h2>
+  <div class="dsx">
+    <div class="dsrow">
+      <div class="panel">
+        <h5>컬러</h5>
+        <div class="chips2">
+          <div><i style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #d9d6cf"></i><b>흰색</b>#FFFFFF</div>
+          <div><i style="background:#171717"></i><b>검정</b>#171717</div>
+          <div><i style="background:#727272"></i><b>회색</b>#727272</div>
+          <div><i style="background:#CECECE"></i><b>연회색</b>#CECECE</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h5>앱 로고</h5>
+        <div style="display:flex;align-items:center;gap:3cqw;justify-content:center;height:calc(100% - 3cqw)">
+          <img src="pc/icon.jpg" alt="픽콩 앱 아이콘" style="width:8cqw;border-radius:22.37%;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.12)">
+          <img src="pc/x/c_wordmark.jpg" alt="앱 안의 로고 글자" style="width:16cqw">
+        </div>
+      </div>
+    </div>
+    <div class="dsrow">
+      <div class="panel">
+        <h5>타이포그래피</h5>
+        <div class="typo">
+          <div class="c"><p class="aa">가</p><p class="sm" style="margin-top:.6cqw">개구체</p></div>
+          <table class="hier">
+            <tr><td>제목</td><td class="ttl" style="font-size:2.4cqw">정리했어요!</td></tr>
+            <tr><td>버튼</td><td class="ttl" style="font-size:1.7cqw">정리 시작</td></tr>
+            <tr><td>정보</td><td class="ttl" style="font-size:1.35cqw">분류 128장 · 삭제 37장</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h5>버튼</h5>
+        <img src="pc/x/k_main.jpg" alt="메인 버튼" style="width:88%;margin:1cqw auto 0">
+        <img src="pc/x/k_hatch.jpg" alt="빗금 버튼" style="width:88%;margin:1.2cqw auto 0">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec c" id="p-char" style="background:#fff">
+  <p class="eb">03 · 캐릭터</p>
+  <h2 class="h">172마리 동물 친구,<br>손가락을 따라 움직이는 눈동자</h2>
+  <div class="wall" data-wall="1"></div>
+  <div class="layers">
+    <figure><div class="frame"><i class="ani noeye" data-face="L0" style="--s:10cqw"></i></div><figcaption><b>얼굴</b>눈 없는 그림</figcaption></figure>
+    <span class="op">+</span>
+    <figure><div class="frame"><i class="ani eyeonly" data-face="L0" style="--s:10cqw"></i></div><figcaption><b>눈</b>코드로 그린 흰자와 눈동자</figcaption></figure>
+    <span class="op">=</span>
+    <figure><div class="frame" style="box-shadow:0 0 0 .25cqw #171717"><i class="ani" data-face="L0" style="--s:10cqw"></i></div><figcaption><b>친구</b>손가락을 따라보는 눈</figcaption></figure>
+  </div>
+  <div class="limbs">
+    <figure><i class="ani" data-seat="L0" style="--s:9cqw"></i><figcaption>앉은 모습</figcaption></figure>
+    <figure><img src="pc/x/L0_p.webp" alt="앞발"><figcaption>앞발</figcaption></figure>
+    <figure><img src="pc/x/L1_p.webp" alt="날개"><figcaption>날개</figcaption></figure>
+    <figure><img src="pc/x/L2_p.webp" alt="지느러미"><figcaption>지느러미</figcaption></figure>
+  </div>
+  <p class="sm" style="margin-top:2cqw">마리당 그림 3장<br>(이 페이지에서도 눈이 마우스를 따라간다)</p>
+</section>
+
+<section class="sec dark c" id="p-ia">
+  <p class="eb">04 · 정보 구조</p>
+  <h2 class="h">간단한 선택 후, 정리 시작</h2>
+  <div class="ia" style="text-align:left">
+    <div class="root">픽콩</div><div class="bus"></div>
+    <div class="cols" style="grid-template-columns:repeat(4,1fr)">
+      <div class="col"><h5>홈</h5><ul><li class="m">첫 친구</li><li class="m">정리 시작</li><li class="m">무엇을 정리할까요?</li><li class="m">넘기며 정리</li><li class="m">정리 끝</li><li>앨범 관리</li><li>최근 정리 기록</li></ul></div>
+      <div class="col"><h5>분석</h5><ul><li>최근 정리</li><li>전체 기록</li></ul></div>
+      <div class="col"><h5>샵</h5><ul><li>동물</li><li>모드</li><li>스킨</li></ul></div>
+      <div class="col"><h5>마이</h5><ul><li>콩 · 충전</li><li>구독 관리</li><li>내 동물</li><li>설정</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper c" id="p-onb">
+  <p class="eb">05 · 첫 친구</p>
+  <h2 class="h">랜덤 두친구가 찾아온다</h2>
+  <div class="track" style="grid-template-columns:repeat(3,1fr)">
+    <div class="node"><p class="nl">고르기</p><div class="nd"></div><div class="iph" style="--w:17cqw;margin:0 auto"><div class="bz"><div class="scr"><img src="pc/onb_pick.jpg" alt="동물 고르기"></div></div></div><p class="cap2"><b>고양이 · 강아지</b>실루엣만 보고 고른다</p></div>
+    <div class="node"><p class="nl">만나기</p><div class="nd"></div><div class="iph" style="--w:17cqw;margin:0 auto"><div class="bz"><div class="scr"><img src="pc/onb_meet.jpg" alt="두 친구 만나기"></div></div></div><p class="cap2"><b>두 친구가 찾아왔어요</b>고른 동물 중 랜덤으로 둘</p></div>
+    <div class="node"><p class="nl">홈</p><div class="nd"></div><div class="iph" style="--w:17cqw;margin:0 auto"><div class="bz"><div class="scr"><img src="pc/home.jpg" alt="홈"></div></div></div><p class="cap2"><b>바로 정리 시작</b>친구들이 카드 위에서 기다린다</p></div>
+  </div>
+</section>
+
+<section class="sec c" id="p-st1" style="background:#fff">
+  <p class="eb">06 · 사용자 흐름 1단계 · 홈</p>
+  <h2 class="h">남은사진과 시작 버튼은 크게!</h2>
+  <div class="step" style="--w:24cqw;text-align:left">
+    <div class="pw"><div class="iph" style="--w:24cqw"><div class="bz"><div class="scr"><img src="pc/home.jpg" alt="홈 화면"></div></div></div>
+      <div class="pop glow popc" style="width:30cqw;top:72%;border-radius:1.6cqw"><img src="pc/x/home_btns.jpg" alt="남은 사진과 정리 시작 버튼 확대"></div></div>
+    <div class="gc l" style="top:20%"><div class="tx"><b>픽콩 · 사진 정리</b>앱 이름만 작게</div><span class="dl"></span></div>
+    <div class="gc r" style="top:40%"><div class="tx"><b>앞발을 걸친 친구들</b>데려온 친구, 최대 일곱</div><span class="dl"></span></div>
+    <div class="gc l" style="top:49.5%"><div class="tx"><b>남은 사진 1284장</b>얼마나 남았는지부터</div><span class="dl"></span></div>
+    <div class="gc r" style="top:58%"><div class="tx"><b>정리 시작</b>가장 큰 버튼</div><span class="dl"></span></div>
+  </div>
+</section>
+
+<section class="sec paper c" id="p-st2">
+  <p class="eb">07 · 사용자 흐름 2단계 · 정리 대상</p>
+  <h2 class="h">무엇을 정리할지,<br>한 화면에서 고른다</h2>
+  <div class="step" style="--w:24cqw;text-align:left">
+    <div class="pw"><div class="iph" style="--w:24cqw"><div class="bz"><div class="scr"><img src="pc/prep.jpg" alt="정리 준비 화면"></div></div></div></div>
+    <div class="gc l" style="top:21.6%"><div class="tx"><b>그룹 없는 사진</b>아직 앨범에 없는 사진</div><span class="dl"></span></div>
+    <div class="gc r" style="top:29%"><div class="tx"><b>스크린샷</b>스크린샷만 따로</div><span class="dl"></span></div>
+    <div class="gc l" style="top:36.2%"><div class="tx"><b>영상 · 플러스</b>영상끼리 따로</div><span class="dl"></span></div>
+    <div class="gc r" style="top:43.5%"><div class="tx"><b>특정 앨범 · 플러스</b>고른 앨범 안에서</div><span class="dl"></span></div>
+    <div class="gc l" style="top:50.6%"><div class="tx"><b>비슷한 사진 정리 · 플러스</b>묶어서 한 번에</div><span class="dl"></span></div>
+    <div class="gc r" style="top:87.2%"><div class="tx"><b>실시간 준비된 사진들 표시</b></div><span class="dl"></span></div>
+  </div>
+</section>
+
+<section class="sec dark c" id="p-st3">
+  <p class="eb">08 · 사용자 흐름 3단계 · 넘기며 정리</p>
+  <h2 class="h">넘기는 쪽으로 동물&nbsp;앞발이 옮겨 준다</h2>
+  <div class="pair" style="gap:10cqw">
+    <div><p class="lb">한 장씩</p><div class="step" style="--w:22cqw;width:22cqw;margin:0"><div class="pw"><div class="iph" style="--w:22cqw"><div class="bz"><div class="scr"><img src="pc/sort.jpg" alt="넘기기 화면"></div></div></div></div>
+      <div class="gc l" style="top:21%"><div class="tx"><b>앨범 카드</b>무료 2개 · 플러스 7개</div><span class="dl"></span></div>
+      <div class="gc l" style="top:72%"><div class="tx"><b>쓰레기통</b>지울 사진은 아래로</div><span class="dl"></span></div>
+      <div class="gc l" style="top:91%"><div class="tx"><b>되돌리기 · 여기까지 · 건너뛰기</b>언제든 멈춤</div><span class="dl"></span></div></div></div>
+    <div><p class="lb">넘기는 순간</p><div class="step" style="--w:22cqw;width:22cqw;margin:0"><div class="pw"><div class="iph" style="--w:22cqw"><div class="bz"><div class="scr"><img src="pc/sort_paw.jpg" alt="앞발이 사진을 옮기는 장면"></div></div></div></div>
+      <div class="gc r" style="top:11%"><div class="tx"><b>남은 장수</b>넘길수록 줄어든다</div><span class="dl"></span></div>
+      <div class="gc r" style="top:50%"><div class="tx"><b>친구의 앞발</b>사진을 잡아 앨범으로</div><span class="dl"></span></div></div></div>
+  </div>
+  <div class="strip">
+    <img src="pc/x/crumple1.jpg" alt=""><img src="pc/x/crumple2.jpg" alt=""><img src="pc/x/crumple3.jpg" alt=""><img src="pc/x/crumple4.jpg" alt=""><img src="pc/x/crumple5.jpg" alt="">
+  </div>
+  <p class="sm" style="margin-top:1.2cqw">지운 사진은 세 번 구겨져 쓰레기통으로</p>
+</section>
+
+<section class="sec paper c" id="p-st4">
+  <p class="eb">09 · 사용자 흐름 4단계 · 비슷한 사진</p>
+  <h2 class="h">비슷한 사진은 나란히, 도장은 지울 사진에만</h2>
+  <div class="step" style="--w:24cqw;text-align:left">
+    <div class="pw"><div class="iph" style="--w:24cqw"><div class="bz"><div class="scr"><img src="pc/similar_stamp.jpg" alt="비슷한 사진 정리 화면"></div></div></div>
+      <div class="pop glow popc" style="width:15cqw;top:38%;border-radius:1.4cqw"><img src="pc/z_stamp.jpg" alt="삭제 도장을 찍는 앞발 확대"></div></div>
+    <div class="gc l" style="top:14%"><div class="tx"><b>묶음 1 / 1 · 4장</b>비슷한 사진끼리</div><span class="dl"></span></div>
+    <div class="gc r" style="top:32%"><div class="tx"><b>삭제 도장</b>누르면 친구가 찍는다</div><span class="dl"></span></div>
+    <div class="gc l" style="top:86%"><div class="tx"><b>전체 삭제</b>묶음 전체에 도장</div><span class="dl"></span></div>
+    <div class="gc r" style="top:86%"><div class="tx"><b>폴더에 넣기</b>도장 안 찍은 사진은 한번에 폴더로</div><span class="dl"></span></div>
+  </div>
+</section>
+
+<section class="sec c" id="p-st5" style="background:#fff">
+  <p class="eb">10 · 사용자 흐름 5단계 · 정리 끝</p>
+  <h2 class="h">얼마나 비웠는지, 숫자로 보여주기</h2>
+  <div class="step" style="--w:24cqw;text-align:left">
+    <div class="pw"><div class="iph" style="--w:24cqw"><div class="bz"><div class="scr"><img src="pc/done.jpg" alt="정리 완료 화면"></div></div></div>
+      <div class="pop glow popc" style="width:26cqw;top:27%;border-radius:2cqw"><img src="pc/x/done_pop.jpg" alt="정리 완료 팝업 확대"></div></div>
+    <div class="gc l" style="top:33%"><div class="tx"><b>축하해주는 동물들</b></div><span class="dl"></span></div>
+    <div class="gc r" style="top:45%"><div class="tx"><b>분류 128장 · 삭제 37장</b>이번에 한 일</div><span class="dl"></span></div>
+    <div class="gc l" style="top:56%"><div class="tx"><b>확보 예상 용량</b>실제와 다를 수 있다는 안내까지</div><span class="dl"></span></div>
+    <div class="gc r" style="top:69%"><div class="tx"><b>확인</b>빗금으로 다음 행동 유도</div><span class="dl"></span></div>
+  </div>
+</section>
+
+<section class="sec soft c" id="p-shop">
+  <p class="eb">11 · 친구와 플러스</p>
+  <h2 class="h">콩으로 친구를 데려오고,<br>플러스로 정리를 넓게</h2>
+  <div class="pair" style="gap:10cqw">
+    <div><p class="lb">샵</p><div class="step" style="--w:22cqw;width:22cqw;margin:0"><div class="pw"><div class="iph" style="--w:22cqw"><div class="bz"><div class="scr"><img src="pc/shop.jpg" alt="샵 화면"></div></div></div></div>
+      <div class="gc l" style="top:16%"><div class="tx"><b>취향에 맞는 스킨</b></div><span class="dl"></span></div>
+      <div class="gc l" style="top:27%"><div class="tx"><b>다양한 동물 종류</b></div><span class="dl"></span></div>
+      <div class="gc l" style="top:48%"><div class="tx"><b>콩으로 친구 데려오기</b></div><span class="dl"></span></div></div></div>
+    <div><p class="lb">마이</p><div class="step" style="--w:22cqw;width:22cqw;margin:0"><div class="pw"><div class="iph" style="--w:22cqw"><div class="bz"><div class="scr"><img src="pc/my.jpg" alt="마이 화면"></div></div></div></div>
+      <div class="gc r" style="top:23%"><div class="tx"><b>콩</b>충전 · 광고 보기</div><span class="dl"></span></div>
+      <div class="gc r" style="top:43.5%"><div class="tx"><b>내 동물 7/7</b>홈에 함께 나오는 친구</div><span class="dl"></span></div>
+      <div class="gc r" style="top:70%"><div class="tx"><b>데려온 친구들</b>구독이 끝나도 남는다</div><span class="dl"></span></div></div></div>
+  </div>
+  <div class="bens">
+    <span><img src="pc/x/b_albums.png" alt="">최대 7개 앨범</span><span><img src="pc/x/b_videos.png" alt="">영상 분류</span><span><img src="pc/x/b_source.png" alt="">선택 폴더</span><span><img src="pc/x/b_order.png" alt="">최신순 · 오래된순</span><span><img src="pc/x/b_similar.png" alt="">비슷한 이미지</span><span><img src="pc/x/b_noads.png" alt="">자동 광고 없이</span>
+  </div>
+  <p class="sm" style="margin-top:1cqw">플러스 · 월 구독</p>
+</section>
+
+<section class="sec closing" id="p-closing">
+  <div class="tilt" data-iso2="home.jpg sort.jpg prep.jpg sort_paw.jpg similar_stamp.jpg done.jpg shop.jpg my.jpg onb_meet.jpg onb_pick.jpg home.jpg prep.jpg done.jpg sort_paw.jpg"></div>
+  <div class="end"><p class="ttl" style="font-size:4.6cqw;color:#fff">픽콩</p><p class="sm" style="margin-top:.8cqw;color:#98948d">App Store에서 '픽콩'</p></div>
+</section>
+</div>
+
+<section id="t-main">
+  <div>
+    <p class="eb">팀 프로젝트 · 타임투두, 찐스케줄 윗</p>
+    <h2>팀 프로젝트에서는<br>이렇게 작업해요</h2>
+    <ol>
+      <li><div><b>공통 규칙부터 정해요</b><span>폰트, 색, 여백, 반응형 기준을 먼저 한 장에 적어요.</span></div></li>
+      <li><div><b>기능 흐름별로 나눠요</b><span>로그인, 홈, 캘린더처럼 흐름마다 화면을 한 줄로 정리해요.</span></div></li>
+      <li><div><b>화면 옆에 설명을 붙여요</b><span>번호로 화면과 설명을 연결하고, 조건·예외·이동 화면까지 적어요.</span></div></li>
+      <li><div><b>개발 파일 이름과 맞춰요</b><span>프레임 이름을 실제 화면 파일 이름으로 붙여요.</span></div></li>
+      <li><div><b>바뀐 건 날짜와 함께 남겨요</b><span>수정 사항은 표시해서 다 같이 같은 버전을 보게 해요.</span></div></li>
+    </ol>
+  </div>
+  <div class="ex"><img src="tp/sw_cal.jpg" alt="찐스케줄 윗 화면 설계서 예시"><p>예시 · 찐스케줄 윗 그룹/친구 캘린더 설계서</p></div>
+</section>
+
+<section id="t-end">
+  <p class="ty">봐 주셔서 감사합니다</p>
+  <p class="who">김진경 · trlawlsrudt@gmail.com</p>
+</section>
+
+</div>
+<script id="partjs">{const m=location.search.match(/only=([\w,-]+)/);if(m){const keep=m[1].split(",");document.querySelectorAll(".wrap > section, #pk > section, .wrap > .foot").forEach(e=>{if(!keep.includes(e.id||"foot"))e.style.display="none"})}}</script>
+<script id="pfjs">{const PKR=document.getElementById("pk");
+const F={};[["f00",[[0.3496,0.63033],[0.6504,0.63033]],0.1155,1.0],["f01",[[0.3496,0.56263],[0.6504,0.56263]],0.09486,1.22],["f02",[[0.355252,0.524132],[0.648076,0.524132]],0.079861,1.0],["f03",[[0.30179,0.4878],[0.7006,0.4878]],0.10369,1.0],["f04",[[0.32598,0.7143],[0.66893,0.7143]],0.0884,1.0],["f05",[[0.25654,0.43108],[0.74523,0.43108]],0.10551,1.0],["f06",[[0.278846,0.443343],[0.721154,0.443343]],0.101362,1.0],["f07",[[0.287437,0.531097],[0.716165,0.531097]],0.097274,1.0],["f08",[[0.347533,0.61315],[0.64263,0.61315]],0.082627,1.0],["f09",[[0.3731,0.61992],[0.6269,0.61992]],0.1012,1.0],["f10",[[0.3496,0.51054],[0.6504,0.51054]],0.08624,1.26],["f11",[[0.341577,0.711212],[0.653694,0.711212]],0.08197,1.0],["f12",[[0.31941,0.47871],[0.68463,0.47871]],0.09496,1.0],["f13",[[0.30603,0.6347],[0.69205,0.6347]],0.10318,1.0],["f14",[[0.26203,0.42453],[0.73883,0.42453]],0.10295,1.0],["f15",[[0.262813,0.379079],[0.741979,0.379079]],0.107812,1.0],["f16",[[0.348544,0.604092],[0.653227,0.604092]],0.083256,1.0],["f17",[[0.347131,0.575978],[0.650844,0.575978]],0.078965,1.0],["f18",[[0.3496,0.53658],[0.6504,0.53658]],0.1155,1.0],["f19",[[0.3496,0.57825],[0.6504,0.57825]],0.10564,1.0],["f20",[[0.309669,0.542126],[0.69367,0.542126]],0.100174,1.0],["f21",[[0.29718,0.506652],[0.70142,0.506652]],0.10435,1.0],["f22",[[0.30033,0.6145],[0.69968,0.6145]],0.10477,1.0],["f23",[[0.254999,0.432119],[0.743689,0.432119]],0.10551,1.0],["f24",[[0.29889,0.557256],[0.70111,0.557256]],0.104927,1.0],["f25",[[0.382254,0.52463],[0.615141,0.52463]],0.071658,1.0],["f26",[[0.3496,0.58346],[0.6504,0.58346]],0.1155,1.0],["f27",[[0.3496,0.63033],[0.6504,0.63033]],0.10564,1.0],["f28",[[0.30649,0.504605],[0.69351,0.504605]],0.101362,1.0],["f29",[[0.29816,0.472235],[0.70184,0.472235]],0.10421,1.0],["f30",[[0.30625,0.592132],[0.691146,0.592132]],0.094884,1.0],["f31",[[0.245129,0.433904],[0.753569,0.433904]],0.10978,1.0],["f32",[[0.286576,0.545237],[0.715085,0.545237]],0.102975,1.0],["f33",[[0.314116,0.496903],[0.685884,0.496903]],0.095007,1.0],["f34",[[0.3496,0.58867],[0.6504,0.58867]],0.1078,1.0],["f35",[[0.3396,0.495658],[0.6564,0.495658]],0.105,1.0],["f36",[[0.299655,0.607504],[0.694806,0.607504]],0.103404,1.0],["f37",[[0.287214,0.588073],[0.70888,0.588073]],0.101583,1.0],["f38",[[0.28823,0.63066],[0.709818,0.63066]],0.107349,1.0],["f39",[[0.396079,0.459364],[0.603013,0.459364]],0.055974,1.0],["f40",[[0.3496,0.53658],[0.6504,0.53658]],0.1155,1.0],["f41",[[0.3409,0.579538],[0.6577,0.579538]],0.0966,1.0],["f42",[[0.297685,0.603885],[0.677469,0.603885]],0.099383,1.0],["f43",[[0.258904,0.528226],[0.739079,0.528226]],0.09886,1.0],["f44",[[0.296493,0.479255],[0.707207,0.479255]],0.105454,1.0],["f45",[[0.332292,0.461872],[0.671394,0.461872]],0.086619,1.0],["f46",[[0.34676,0.528628],[0.65324,0.528628]],0.11768,1.0],["f47",[[0.36354,0.63296],[0.63906,0.63296]],0.11425,1.0],["L0",[[0.3496,0.53658],[0.6504,0.53658]],0.1155,1.0]].forEach(r=>F[r[0]]=r);
+const S={};[["a00",[[0.31797,0.28654],[0.51537,0.28654]],0.0737],["a01",[[0.31174,0.29892],[0.49034,0.29892]],0.05808],["a04",[[0.35566,0.45565],[0.62208,0.45565]],0.0695],["a07",[[0.35468,0.301],[0.6463,0.301]],0.07582],["L0",[[0.31797,0.28654],[0.51537,0.28654]],0.0737]].forEach(r=>S[r[0]]=r);
+const src=(k,face)=>k==='L0'?`pc/x/L0_${face?'f':'s'}.webp`:face?`pc/f/${k}.webp`:`pc/a/${k}_s.webp`;
+const ani=(k,face,size,cls='',style='')=>{const r=face?F[k]:S[k];const eyes=r[1],rad=r[2],fs=face?r[3]:1;
+  return `<i class="ani ${cls}" style="--s:${size};${style}"><span class="in" style="--fs:${fs}"><img src="${src(k,face)}" alt="">${eyes.map(e=>`<span class="eye" style="left:${(e[0]-rad)*100}%;top:${(e[1]-rad)*100}%;width:${rad*200}%;height:${rad*200}%"><span class="pu"></span></span>`).join('')}</span></i>`};
+PKR.querySelectorAll('i.ani[data-face],i.ani[data-seat]').forEach(el=>{const face=!!el.dataset.face;const cls=[...el.classList].filter(c=>c!=='ani').join(' ');el.outerHTML=ani(face?el.dataset.face:el.dataset.seat,face,el.style.getPropertyValue('--s')||'8cqw',cls,(el.getAttribute('style')||'').replace(/--s:[^;]+;?/,''))});
+PKR.querySelectorAll('[data-faces]').forEach(el=>{const s=el.style.getPropertyValue('--s')||'8cqw';el.innerHTML=el.dataset.faces.split(' ').map(k=>ani(k,true,s)).join('')});
+PKR.querySelectorAll('[data-pile]').forEach(el=>{el.innerHTML=el.dataset.pile.split(' ').map(k=>'<span class="pa2">'+ani(k,true,'8.4cqw')+'</span>').join('')});
+PKR.querySelectorAll('[data-wall]').forEach(el=>{el.innerHTML=Object.keys(F).filter(k=>k[0]==='f').map(k=>ani(k,true,'100%')).join('')});
+PKR.querySelectorAll('[data-iso2]').forEach(el=>{el.innerHTML=el.dataset.iso2.split(' ').map(f=>`<div class="iph" style="--w:100%"><div class="bz"><div class="scr"><img src="pc/${f}" alt=""></div></div></div>`).join('')});
+PKR.querySelectorAll('[data-iso]').forEach(el=>{el.innerHTML=el.dataset.iso.split(' ').map(f=>`<div class="iph"><div class="bz"><div class="scr"><img src="pc/${f}" alt=""></div></div></div>`).join('')});
+const icons='<svg class="ic" viewBox="0 0 74 13"><g fill="#171717"><rect x="0" y="8.5" width="3" height="4" rx=".8"/><rect x="5" y="6" width="3" height="6.5" rx=".8"/><rect x="10" y="3.5" width="3" height="9" rx=".8"/><rect x="15" y="1" width="3" height="11.5" rx=".8"/><path d="M30 12.3l2.3-2.6a3.3 3.3 0 0 0-4.6 0z"/><path d="M24.4 6.4l1.6 1.8a6.2 6.2 0 0 1 8 0l1.6-1.8a8.6 8.6 0 0 0-11.2 0z"/><path d="M21 2.8l1.6 1.8a11.1 11.1 0 0 1 14.8 0L39 2.8a13.5 13.5 0 0 0-18 0z"/><rect x="46" y=".5" width="25" height="12" rx="3.6" fill="none" stroke="#171717" stroke-opacity=".4"/><rect x="48" y="2.5" width="21" height="8" rx="2"/><rect x="72.2" y="4.3" width="1.6" height="4.4" rx="1" fill-opacity=".4"/></g></svg>';
+PKR.querySelectorAll('.iph .scr').forEach(p=>{if(!p.querySelector('.isl'))p.insertAdjacentHTML('beforeend','<span class="tm">9:41</span><i class="isl"></i>'+icons+'<i class="hb"></i>')});
+const sk=document.getElementById('sketch');if(sk){const w=420,h=120,r=16;const pts=[[w*.4,1],[w*.7,5],[w-r,2],[w-2,2],[w-2,r],[w,h*.35],[w-3,h*.7],[w-2,h-r],[w-1,h-2],[w-r,h-2],[w*.65,h],[w*.3,h-4],[r,h-2],[2,h-1],[2,h-r],[0,h*.7],[4,h*.3],[2,r],[2,3],[r,3]];
+  const d=`M${r} 3C${w*.4} 1 ${w*.7} 5 ${w-r} 2Q${w-2} 2 ${w-2} ${r}C${w} ${h*.35} ${w-3} ${h*.7} ${w-2} ${h-r}Q${w-1} ${h-2} ${w-r} ${h-2}C${w*.65} ${h} ${w*.3} ${h-4} ${r} ${h-2}Q2 ${h-1} 2 ${h-r}C0 ${h*.7} 4 ${h*.3} 2 ${r}Q2 3 ${r} 3Z`;
+  sk.innerHTML=`<path d="${d}" fill="#fff" stroke="#171717" stroke-width="2.6" stroke-linejoin="round"/><text x="${w/2}" y="${h/2+8}" text-anchor="middle" font-family="Gaegu" font-weight="700" font-size="26">정리 시작</text>`}
+const eyes=()=>PKR.querySelectorAll('.ani .eye');
+addEventListener('pointermove',e=>eyes().forEach(el=>{const b=el.getBoundingClientRect(),r=b.width/2;if(!r)return;const dx=e.clientX-(b.left+r),dy=e.clientY-(b.top+r),dd=Math.hypot(dx,dy),p=el.firstElementChild;if(!dd){p.style.transform='';return}const m=Math.min(r*.42,dd*.07);p.style.transform=`translate(${dx/dd*m}px,${dy/dd*m}px)`}),{passive:true});
+document.addEventListener('pointerleave',()=>eyes().forEach(el=>el.firstElementChild.style.transform=''));
+}</script>
+
+</body>
+</html>
